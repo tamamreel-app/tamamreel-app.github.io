@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تمام ريل — إعلانك، بطريقتك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --violet: #5938D6;
+      --violet-dark: #4528B5;
+      --violet-soft: #EDE9FE;
+      --lime: #C7F36B;
+      --lime-dark: #B3E54C;
+      --ink: #171629;
+      --ink-muted: #5A5872;
+      --cream: #F8F6F2;
+      --mint: #12B8A0;
+      --mint-soft: #E0F7F4;
+      --white: #FFFFFF;
+      --border: #E4E1EA;
+      --danger: #D93848;
+      --danger-soft: #FCE8EA;
+      --warning: #D97706;
+      --warning-soft: #FEF3C7;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 20px rgba(23, 22, 41, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--violet);
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .demo-banner {
+      background-color: var(--ink);
+      color: var(--lime);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    header.navbar {
+      background-color: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--violet);
+      color: var(--lime);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.925rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .nav-btn.logout {
+      color: var(--danger);
+    }
+
+    .nav-btn.logout:hover {
+      background: var(--danger-soft);
+    }
+
+    main.container {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      flex: 1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--violet) 0%, #3F22AD 100%);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.975rem;
+      max-width: 580px;
+      margin-bottom: 16px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-link:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--cream);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--violet);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink);
+      transition: border-color 0.15s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--violet);
+    }
+
+    textarea.form-control {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .role-option {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.15s;
+      background: var(--white);
+    }
+
+    .role-option.selected {
+      border-color: var(--violet);
+      background: var(--violet-soft);
+      color: var(--violet);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--violet);
+      color: var(--white);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--violet-dark);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .btn-lime:hover:not(:disabled) {
+      background: var(--lime-dark);
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: var(--white);
+    }
+
+    .btn-mint:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero {
+        padding: 36px 32px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid-cards.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .creator-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .creator-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .creator-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .creator-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--cream);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+    }
+
+    .pill.niche {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: transparent;
+    }
+
+    .creator-bio {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--cream);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .price-box {
+      text-align: center;
+    }
+
+    .price-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .price-box strong {
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ordered { background: var(--warning-soft); color: #92400E; }
+    .badge-paid_held { background: var(--violet-soft); color: var(--violet); }
+    .badge-delivered { background: #DBEAFE; color: #1E40AF; }
+    .badge-revision { background: #FFEDD5; color: #9A3412; }
+    .badge-approved { background: var(--mint-soft); color: #065F46; }
+    .badge-cancelled { background: var(--danger-soft); color: #991B1B; }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: #991B1B;
+      border-color: #F8B4BC;
+    }
+
+    .alert-warning {
+      background: var(--warning-soft);
+      color: #92400E;
+      border-color: #FCD34D;
+    }
+
+    .alert-success {
+      background: var(--mint-soft);
+      color: #065F46;
+      border-color: #6EE7B7;
+    }
+
+    .alert-info {
+      background: var(--violet-soft);
+      color: var(--violet);
+      border-color: #C4B5FD;
+    }
+
+    .order-item {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .order-item:hover {
+      border-color: var(--violet);
+      transform: translateY(-1px);
+    }
+
+    .order-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .order-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .order-sub {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .timeline {
+      border-right: 2px solid var(--border);
+      padding-right: 16px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--violet);
+    }
+
+    .timeline-time {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .timeline-note {
+      background: var(--cream);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .video-wrap {
+      margin-top: 12px;
+      background: var(--ink);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .video-wrap video {
+      width: 100%;
+      max-height: 440px;
+      display: block;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .stat-card.highlight {
+      background: var(--violet);
+      color: var(--white);
+      border-color: var(--violet);
+    }
+
+    .stat-card.highlight .stat-label {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--cream);
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .toggle-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .toggle-switch input {
+      width: 42px;
+      height: 24px;
+      accent-color: var(--mint);
+      cursor: pointer;
+    }
+
+    .loader {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--violet);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto 12px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--ink-muted);
+      background: var(--white);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state h3 {
+      color: var(--ink);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .flex-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: var(--ink);
+      color: var(--white);
+      border-color: var(--ink);
+    }
+
+    .package-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .package-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .pkg-card {
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pkg-card.selected {
+      border-color: var(--violet);
+      background: var(--violet-soft);
+    }
+
+    .pkg-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pkg-card p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    #toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      max-width: 420px;
+      margin: 0 auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      pointer-events: auto;
+      border-right: 4px solid var(--lime);
+    }
+
+    .toast.error {
+      border-right-color: var(--danger);
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">نسخة تجريبية: لا توجد مدفوعات حقيقية</div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="navigate('')">
+        <div class="brand-badge">ت</div>
+        <span>تمام ريل</span>
+      </div>
+      <nav class="nav-links" id="nav-links"></nav>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <div class="loader">
+      <div class="spinner"></div>
+      <div>جاري التحميل...</div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script>
+    const SUPABASE_URL = 'https://cclyceicxpxhmewsmhzg.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_Ji5Nh5zNe4hsSNZNiVBOiQ_OTLpxmgE';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const STATUS_LABELS = {
+      ordered: 'بانتظار تأكيد الدفع',
+      paid_held: 'الدفع محجوز',
+      delivered: 'تم التسليم',
+      revision: 'مطلوب تعديل',
+      approved: 'مقبول',
+      cancelled: 'ملغى'
+    };
+
+    const PACKAGE_LABELS = {
+      nopost: 'فيديو إعلاني بدون نشر',
+      post: 'فيديو إعلاني + نشر في حساب صانع المحتوى'
+    };
+
+    const ROLE_LABELS = {
+      client: 'صاحب عمل',
+      creator: 'صانع محتوى',
+      admin: 'مدير النظام'
+    };
+
+    const state = {
+      user: null,
+      profile: null,
+      authTab: 'login',
+      signupRole: 'client',
+      adminFilter: 'all',
+      profilesMap: {}
+    };
+
+    function esc(val) {
+      if (val === null || val === undefined) return '';
+      return String(val)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatError(err) {
+      if (!err) return 'حدث خطأ غير متوقع.';
+      const msg = (err.message || err.error_description || String(err)).toLowerCase();
+      if (msg.includes('invalid login credentials')) return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+      if (msg.includes('user already registered')) return 'هذا البريد الإلكتروني مسجل مسبقاً.';
+      if (msg.includes('password should be at least')) return 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.';
+      if (msg.includes('email not confirmed')) return 'يرجى تأكيد بريدك الإلكتروني أولاً.';
+      if (msg.includes('row-level security') || msg.includes('permission denied')) return 'ليس لديك صلاحية لتنفيذ هذا الإجراء.';
+      if (msg.includes('network') || msg.includes('fetch')) return 'تعذر الاتصال بالخادم، تحقق من اتصال الإنترنت.';
+      return `حدث خطأ: ${err.message || 'يرجى المحاولة مرة أخرى'}`;
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' error' : '');
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 4200);
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      try {
+        return new Date(iso).toLocaleString('ar-IL', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function navigate(hash) {
+      window.location.hash = hash;
+    }
+
+    function renderLoading(text = 'جاري التحميل...') {
+      document.getElementById('app').innerHTML = `
+        <div class="loader">
+          <div class="spinner"></div>
+          <div>${esc(text)}</div>
+        </div>
+      `;
+    }
+
+    async function loadCurrentUser() {
+      const { data: sessionData, error: sessionErr } = await sb.auth.getSession();
+      if (sessionErr || !sessionData?.session?.user) {
+        state.user = null;
+        state.profile = null;
+        return;
+      }
+      state.user = sessionData.session.user;
+      const { data: prof, error: profErr } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', state.user.id)
+        .single();
+      if (profErr) {
+        console.error(profErr);
+        state.profile = null;
+      } else {
+        state.profile = prof;
+      }
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('nav-links');
+      const hash = window.location.hash.replace(/^#/, '');
+
+      if (!state.user || !state.profile) {
+        nav.innerHTML = `
+          <a class="nav-btn" href="https://tamamreel-app.github.io/landing.html" target="_blank" rel="noopener">عن المنصة</a>
+        `;
+        return;
+      }
+
+      const role = state.profile.role;
+      let buttons = '';
+
+      if (role === 'client') {
+        const isCreators = hash === '' || hash === 'creators' || hash.startsWith('order-new/');
+        const isOrders = hash === 'orders' || hash.startsWith('order/');
+        buttons = `
+          <button class="nav-btn ${isCreators ? 'active' : ''}" onclick="navigate('creators')">صنّاع المحتوى</button>
+          <button class="nav-btn ${isOrders ? 'active' : ''}" onclick="navigate('orders')">طلباتي</button>
+        `;
+      } else if (role === 'creator') {
+        const isOrders = hash === '' || hash === 'creator-orders' || hash.startsWith('creator-order/');
+        const isProfile = hash === 'creator-profile';
+        buttons = `
+          <button class="nav-btn ${isOrders ? 'active' : ''}" onclick="navigate('creator-orders')">الطلبات الواردة</button>
+          <button class="nav-btn ${isProfile ? 'active' : ''}" onclick="navigate('creator-profile')">ملفي الشخصي</button>
+        `;
+      } else if (role === 'admin') {
+        const isDash = hash === '' || hash === 'admin' || hash.startsWith('admin-order/');
+        const isUsers = hash === 'admin-users';
+        buttons = `
+          <button class="nav-btn ${isDash ? 'active' : ''}" onclick="navigate('admin')">لوحة الإدارة</button>
+          <button class="nav-btn ${isUsers ? 'active' : ''}" onclick="navigate('admin-users')">المستخدمون</button>
+        `;
+      }
+
+      buttons += `<button class="nav-btn logout" onclick="handleLogout()">تسجيل الخروج</button>`;
+      nav.innerHTML = buttons;
+    }
+
+    async function handleLogout() {
+      const { error } = await sb.auth.signOut();
+      if (error) {
+        showToast(formatError(error), true);
+        return;
+      }
+      state.user = null;
+      state.profile = null;
+      navigate('');
+      renderRoute();
+    }
+
+    // ==================== AUTH SCREEN ====================
+    function renderAuthScreen() {
+      const isLogin = state.authTab === 'login';
+      document.getElementById('app').innerHTML = `
+        <section class="hero">
+          <span class="hero-tag">سوق إعلانات الفيديو UGC في البلاد</span>
+          <h1>تمام ريل — إعلانك، بطريقتك</h1>
+          <p>اربط مشروعك التجاري مع أفضل صنّاع المحتوى العرب في البلاد للحصول على فيديوهات إعلانية أصلية بأسعار ثابتة وواضحة.</p>
+          <a class="hero-link" href="https://tamamreel-app.github.io/landing.html" target="_blank" rel="noopener">
+            تعرّف أكثر على تمام ريل ↗
+          </a>
+        </section>
+
+        <div class="card" style="max-width: 480px; margin: 0 auto;">
+          <div class="tabs">
+            <button type="button" class="tab-btn ${isLogin ? 'active' : ''}" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+            <button type="button" class="tab-btn ${!isLogin ? 'active' : ''}" onclick="switchAuthTab('signup')">إنشاء حساب</button>
+          </div>
+
+          <div id="auth-error"></div>
+
+          ${isLogin ? `
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" id="login-email" class="form-control" required placeholder="name@example.com" dir="ltr" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                <input type="password" id="login-password" class="form-control" required placeholder="••••••••" dir="ltr" />
+              </div>
+              <button type="submit" id="login-submit" class="btn btn-primary btn-block">دخول</button>
+            </form>
+          ` : `
+            <form onsubmit="handleSignup(event)">
+              <div class="form-group">
+                <label class="form-label">نوع الحساب</label>
+                <div class="role-grid">
+                  <div class="role-option ${state.signupRole === 'client' ? 'selected' : ''}" onclick="setSignupRole('client')">
+                    أنا صاحب عمل
+                  </div>
+                  <div class="role-option ${state.signupRole === 'creator' ? 'selected' : ''}" onclick="setSignupRole('creator')">
+                    أنا صانع محتوى
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">الاسم الكامل</label>
+                <input type="text" id="signup-name" class="form-control" required placeholder="الاسم الشخصي أو اسم النشاط" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email" id="signup-email" class="form-control" required placeholder="name@example.com" dir="ltr" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">كلمة المرور</label>
+                <input type="password" id="signup-password" class="form-control" required minlength="6" placeholder="6 أحرف على الأقل" dir="ltr" />
+              </div>
+              <button type="submit" id="signup-submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+            </form>
+          `}
+        </div>
+      `;
+    }
+
+    function switchAuthTab(tab) {
+      state.authTab = tab;
+      renderAuthScreen();
+    }
+
+    function setSignupRole(role) {
+      state.signupRole = role;
+      renderAuthScreen();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-submit');
+      const errBox = document.getElementById('auth-error');
+      errBox.innerHTML = '';
+      btn.disabled = true;
+      btn.textContent = 'جاري الدخول...';
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errBox.innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'دخول';
+        return;
+      }
+
+      await loadCurrentUser();
+      renderRoute();
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      const btn = document.getElementById('signup-submit');
+      const errBox = document.getElementById('auth-error');
+      errBox.innerHTML = '';
+      btn.disabled = true;
+      btn.textContent = 'جاري إنشاء الحساب...';
+
+      const full_name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const role = state.signupRole;
+
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name, role }
+        }
+      });
+
+      if (error) {
+        errBox.innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'إنشاء الحساب';
+        return;
+      }
+
+      if (data?.session) {
+        await loadCurrentUser();
+        showToast('تم إنشاء حسابك بنجاح!');
+        if (role === 'creator') {
+          navigate('creator-profile');
+        } else {
+          navigate('creators');
+        }
+        renderRoute();
+      } else {
+        errBox.innerHTML = `<div class="alert alert-success">تم إنشاء الحساب! يرجى التحقق من بريدك الإلكتروني لتفعيل الحساب ثم تسجيل الدخول.</div>`;
+        btn.disabled = false;
+        btn.textContent = 'إنشاء الحساب';
+      }
+    }
+
+    // ==================== CLIENT SCREENS ====================
+    async function renderClientCreators() {
+      renderLoading('جاري تحميل قائمة صنّاع المحتوى...');
+      const { data, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('role', 'creator')
+        .eq('active', true)
+        .order('full_name', { ascending: true });
+
+      if (error) {
+        document.getElementById('app').innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        return;
+      }
+
+      const creators = (data || []).filter(c => (c.price_nopost > 0 || c.price_post > 0));
+
+      let html = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">صنّاع المحتوى المتاحون</h2>
+            <p class="section-sub">اختر صانع المحتوى المناسب لعلامتك التجارية واطلب إعلانك بسعر ثابت</p>
+          </div>
+        </div>
+      `;
+
+      if (!creators.length) {
+        html += `
+          <div class="empty-state">
+            <h3>لا يوجد صنّاع محتوى متاحون حالياً</h3>
+            <p>يرجى العودة لاحقاً لاستعراض المبدعين الجدد.</p>
+          </div>
+        `;
+      } else {
+        html += `<div class="grid-cards">`;
+        for (const c of creators) {
+          const pNoPost = c.price_nopost ? `${c.price_nopost} ₪` : 'غير متاح';
+          const pPost = c.price_post ? `${c.price_post} ₪` : 'غير متاح';
+          html += `
+            <div class="card creator-card">
+              <div>
+                <div class="creator-top">
+                  <div>
+                    <div class="creator-name">${esc(c.full_name || 'صانع محتوى')}</div>
+                    <div class="creator-meta">
+                      ${c.city ? `<span class="pill">📍 ${esc(c.city)}</span>` : ''}
+                      ${c.niche ? `<span class="pill niche">${esc(c.niche)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <p class="creator-bio" style="margin-top: 10px;">${esc(c.bio || 'لا توجد نبذة تعريفية بعد.')}</p>
+              </div>
+              <div>
+                <div class="price-boxes">
+                  <div class="price-box">
+                    <span>فيديو بدون نشر</span>
+                    <strong>${esc(pNoPost)}</strong>
+                  </div>
+                  <div class="price-box">
+                    <span>فيديو + نشر بالحساب</span>
+                    <strong>${esc(pPost)}</strong>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-block" style="margin-top: 12px;" onclick="navigate('order-new/${esc(c.id)}')">
+                  اطلب فيديو إعلاني
+                </button>
+              </div>
+            </div>
+          `;
+        }
+        html += `</div>`;
+      }
+
+      document.getElementById('app').innerHTML = html;
+    }
+
+    async function renderClientOrderForm(creatorId) {
+      renderLoading('جاري تحميل بيانات صانع المحتوى...');
+      const { data: creator, error } = await sb
+        .from('profiles')
+        .select('*')
+        .eq('id', creatorId)
+        .single();
+
+      if (error || !creator) {
+        document.getElementById('app').innerHTML = `
+          <div class="alert alert-error">${esc(formatError(error || 'لم يتم العثور على صانع المحتوى'))}</div>
+          <button class="btn btn-outline" onclick="navigate('creators')">العودة للقائمة</button>
+        `;
+        return;
+      }
+
+      const hasNoPost = Number(creator.price_nopost) > 0;
+      const hasPost = Number(creator.price_post) > 0;
+      const defaultPkg = hasNoPost ? 'nopost' : 'post';
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">طلب إعلان جديد</h2>
+            <p class="section-sub">مع صانع المحتوى: <strong>${esc(creator.full_name)}</strong></p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('creators')">← رجوع</button>
+        </div>
+
+        <div class="card" style="max-width: 640px;">
+          <div id="order-form-error"></div>
+          <form onsubmit="submitNewOrder(event, '${esc(creator.id)}')">
+            <div class="form-group">
+              <label class="form-label">اختر الباقة</label>
+              <div class="package-cards">
+                ${hasNoPost ? `
+                  <label class="pkg-card ${defaultPkg === 'nopost' ? 'selected' : ''}" id="pkg-label-nopost" onclick="selectPkg('nopost')">
+                    <input type="radio" name="package" value="nopost" ${defaultPkg === 'nopost' ? 'checked' : ''} style="display:none;" />
+                    <div class="pkg-card-head">
+                      <span>بدون نشر</span>
+                      <span>${esc(creator.price_nopost)} ₪</span>
+                    </div>
+                    <p>تستلم الفيديو بصيغة عالية الجودة لاستخدامه في إعلاناتك وحساباتك.</p>
+                  </label>
+                ` : ''}
+                ${hasPost ? `
+                  <label class="pkg-card ${defaultPkg === 'post' ? 'selected' : ''}" id="pkg-label-post" onclick="selectPkg('post')">
+                    <input type="radio" name="package" value="post" ${defaultPkg === 'post' ? 'checked' : ''} style="display:none;" />
+                    <div class="pkg-card-head">
+                      <span>فيديو + نشر</span>
+                      <span>${esc(creator.price_post)} ₪</span>
+                    </div>
+                    <p>إنتاج الفيديو بالإضافة إلى نشره على حساب صانع المحتوى.</p>
+                  </label>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">اسم المنتج أو الخدمة</label>
+              <input type="text" id="order-product" class="form-control" required placeholder="مثال: عطر عود ملكي / تطبيق توصيل..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">تفاصيل الإعلان والرسالة المطلوبة (Brief)</label>
+              <textarea id="order-brief" class="form-control" required placeholder="اشرح فكرة الفيديو، النقاط الرئيسية التي يجب ذكرها، وأسلوب التصوير المفضل..."></textarea>
+            </div>
+
+            <button type="submit" id="btn-create-order" class="btn btn-primary btn-block">إرسال الطلب</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function selectPkg(pkg) {
+      const l1 = document.getElementById('pkg-label-nopost');
+      const l2 = document.getElementById('pkg-label-post');
+      if (l1) l1.classList.toggle('selected', pkg === 'nopost');
+      if (l2) l2.classList.toggle('selected', pkg === 'post');
+      const radio = document.querySelector(`input[name="package"][value="${pkg}"]`);
+      if (radio) radio.checked = true;
+    }
+
+    async function submitNewOrder(e, creatorId) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-create-order');
+      const errBox = document.getElementById('order-form-error');
+      errBox.innerHTML = '';
+
+      const pkgInput = document.querySelector('input[name="package"]:checked');
+      if (!pkgInput) {
+        errBox.innerHTML = `<div class="alert alert-error">يرجى اختيار الباقة المناسبة.</div>`;
+        return;
+      }
+
+      const p_package = pkgInput.value;
+      const p_product = document.getElementById('order-product').value.trim();
+      const p_brief = document.getElementById('order-brief').value.trim();
+
+      btn.disabled = true;
+      btn.textContent = 'جاري إنشاء الطلب...';
+
+      const { data, error } = await sb.rpc('create_order', {
+        p_creator: creatorId,
+        p_package,
+        p_product,
+        p_brief
+      });
+
+      if (error) {
+        errBox.innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'إرسال الطلب';
+        return;
+      }
+
+      showToast('تم إنشاء الطلب بنجاح!');
+      if (data) {
+        navigate(`order/${data}`);
+      } else {
+        navigate('orders');
+      }
+    }
+
+    async function renderClientOrders() {
+      renderLoading('جاري تحميل طلباتك...');
+      const { data: orders, error } = await sb
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        document.getElementById('app').innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        return;
+      }
+
+      const { data: creators } = await sb.from('profiles').select('id, full_name').eq('role', 'creator');
+      const cMap = {};
+      (creators || []).forEach(c => { cMap[c.id] = c.full_name; });
+
+      let html = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">طلباتي</h2>
+            <p class="section-sub">تابع حالة إعلاناتك وشاهد الفيديوهات المسلّمة</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('creators')">+ طلب جديد</button>
+        </div>
+      `;
+
+      if (!orders || !orders.length) {
+        html += `
+          <div class="empty-state">
+            <h3>لا توجد طلبات بعد</h3>
+            <p>استعرض صنّاع المحتوى وابدأ بطلب أول فيديو إعلاني لمشروعك.</p>
+            <button class="btn btn-primary" style="margin-top: 14px;" onclick="navigate('creators')">استعراض صنّاع المحتوى</button>
+          </div>
+        `;
+      } else {
+        for (const o of orders) {
+          html += `
+            <div class="card order-item" onclick="navigate('order/${esc(o.id)}')">
+              <div class="order-row-top">
+                <div class="order-title">${esc(o.product)}</div>
+                <span class="badge badge-${esc(o.status)}">${esc(STATUS_LABELS[o.status] || o.status)}</span>
+              </div>
+              <div class="order-sub">
+                <span>صانع المحتوى: <strong>${esc(cMap[o.creator_id] || '—')}</strong></span>
+                <span>الباقة: ${esc(PACKAGE_LABELS[o.package] || o.package)}</span>
+                <span>السعر: <strong>${esc(o.price)} ₪</strong></span>
+                <span>${esc(formatDate(o.created_at))}</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('app').innerHTML = html;
+    }
+
+    async function renderClientOrderDetail(orderId) {
+      renderLoading('جاري تحميل تفاصيل الطلب...');
+      const [orderRes, eventsRes] = await Promise.all([
+        sb.from('orders').select('*').eq('id', orderId).single(),
+        sb.from('order_events').select('*').eq('order_id', orderId).order('created_at', { ascending: true })
+      ]);
+
+      if (orderRes.error || !orderRes.data) {
+        document.getElementById('app').innerHTML = `
+          <div class="alert alert-error">${esc(formatError(orderRes.error || 'الطلب غير موجود'))}</div>
+          <button class="btn btn-outline" onclick="navigate('orders')">العودة لطلباتي</button>
+        `;
+        return;
+      }
+
+      const order = orderRes.data;
+      const events = eventsRes.data || [];
+
+      const { data: creator } = await sb.from('profiles').select('full_name').eq('id', order.creator_id).single();
+
+      let signedVideoUrl = null;
+      if (order.delivery_path) {
+        const { data: urlData } = await sb.storage.from('deliveries').createSignedUrl(order.delivery_path, 3600);
+        if (urlData?.signedUrl) signedVideoUrl = urlData.signedUrl;
+      }
+
+      let actionsHtml = '';
+      if (order.status === 'delivered') {
+        actionsHtml = `
+          <div class="card" style="border-color: var(--violet);">
+            <h3 style="margin-bottom: 8px;">مراجعة الفيديو المسلّم</h3>
+            <p class="section-sub" style="margin-bottom: 12px;">يمكنك قبول الفيديو لإغلاق الطلب أو طلب تعديل مع ذكر الملاحظات المطلوبة.</p>
+            <div class="flex-actions">
+              <button class="btn btn-mint" id="btn-approve" onclick="clientApproveOrder('${esc(order.id)}')">قبول الفيديو</button>
+              <button class="btn btn-outline" onclick="toggleRevisionBox()">طلب تعديل</button>
+            </div>
+            <div id="revision-box" style="display:none; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 14px;">
+              <div class="form-group">
+                <label class="form-label">ملاحظات التعديل المطلوبة (إلزامي)</label>
+                <textarea id="revision-note" class="form-control" placeholder="اكتب التعديلات المطلوبة بوضوح..."></textarea>
+              </div>
+              <button class="btn btn-primary" id="btn-send-rev" onclick="clientRequestRevision('${esc(order.id)}')">إرسال طلب التعديل</button>
+            </div>
+          </div>
+        `;
+      } else if (order.status === 'ordered') {
+        actionsHtml = `
+          <div class="card">
+            <p class="section-sub">الطلب بانتظار تأكيد حجز الدفع من قبل الإدارة. يمكنك إلغاء الطلب قبل تأكيد الدفع.</p>
+            <div class="flex-actions">
+              <button class="btn btn-danger btn-sm" id="btn-cancel-order" onclick="clientCancelOrder('${esc(order.id)}')">إلغاء الطلب</button>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">${esc(order.product)}</h2>
+            <p class="section-sub">صانع المحتوى: <strong>${esc(creator?.full_name || '—')}</strong></p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('orders')">← طلباتي</button>
+        </div>
+
+        <div class="card">
+          <div class="order-row-top" style="margin-bottom: 12px;">
+            <span class="badge badge-${esc(order.status)}">${esc(STATUS_LABELS[order.status] || order.status)}</span>
+            <strong>${esc(order.price)} ₪</strong>
+          </div>
+          <div class="order-sub" style="margin-bottom: 14px;">
+            <span>الباقة: ${esc(PACKAGE_LABELS[order.package] || order.package)}</span>
+            <span>تاريخ الطلب: ${esc(formatDate(order.created_at))}</span>
+          </div>
+          <div class="form-label">تفاصيل الطلب (Brief):</div>
+          <div class="timeline-note" style="white-space: pre-wrap;">${esc(order.brief)}</div>
+        </div>
+
+        ${signedVideoUrl ? `
+          <div class="card">
+            <div class="order-row-top">
+              <h3>الفيديو المسلّم</h3>
+              <a class="btn btn-lime btn-sm" href="${esc(signedVideoUrl)}" download target="_blank" rel="noopener">تحميل الفيديو ⬇</a>
+            </div>
+            <div class="video-wrap">
+              <video controls src="${esc(signedVideoUrl)}"></video>
+            </div>
+          </div>
+        ` : ''}
+
+        ${actionsHtml}
+
+        <div class="card">
+          <h3>سجل حالة الطلب</h3>
+          ${events.length ? `
+            <div class="timeline">
+              ${events.map(ev => `
+                <div class="timeline-item">
+                  <div><strong>${esc(STATUS_LABELS[ev.to_status] || ev.to_status)}</strong></div>
+                  <div class="timeline-time">${esc(formatDate(ev.created_at))}</div>
+                  ${ev.note ? `<div class="timeline-note">${esc(ev.note)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="section-sub" style="margin-top:8px;">لا توجد أحداث مسجلة بعد.</p>`}
+        </div>
+      `;
+    }
+
+    function toggleRevisionBox() {
+      const box = document.getElementById('revision-box');
+      if (box) box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function clientApproveOrder(orderId) {
+      const btn = document.getElementById('btn-approve');
+      btn.disabled = true;
+      btn.textContent = 'جاري التأكيد...';
+
+      const { error } = await sb.rpc('advance_order', {
+        p_order: orderId,
+        p_to: 'approved',
+        p_note: 'تم قبول الفيديو من قبل صاحب العمل',
+        p_path: null
+      });
+
+      if (error) {
+        showToast(formatError(error), true);
+        btn.disabled = false;
+        btn.textContent = 'قبول الفيديو';
+        return;
+      }
+
+      showToast('تم قبول الفيديو بنجاح!');
+      renderClientOrderDetail(orderId);
+    }
+
+    async function clientRequestRevision(orderId) {
+      const note = document.getElementById('revision-note').value.trim();
+      if (!note) {
+        showToast('يرجى كتابة ملاحظات التعديل المطلوبة.', true);
+        return;
+      }
+      const btn = document.getElementById('btn-send-rev');
+      btn.disabled = true;
+      btn.textContent = 'جاري الإرسال...';
+
+      const { error } = await sb.rpc('advance_order', {
+        p_order: orderId,
+        p_to: 'revision',
+        p_note: note,
+        p_path: null
+      });
+
+      if (error) {
+        showToast(formatError(error), true);
+        btn.disabled = false;
+        btn.textContent = 'إرسال طلب التعديل';
+        return;
+      }
+
+      showToast('تم إرسال طلب التعديل لصانع المحتوى.');
+      renderClientOrderDetail(orderId);
+    }
+
+    async function clientCancelOrder(orderId) {
+      const btn = document.getElementById('btn-cancel-order');
+      btn.disabled = true;
+      btn.textContent = 'جاري الإلغاء...';
+
+      const { error } = await sb.rpc('advance_order', {
+        p_order: orderId,
+        p_to: 'cancelled',
+        p_note: 'تم إلغاء الطلب من قبل صاحب العمل',
+        p_path: null
+      });
+
+      if (error) {
+        showToast(formatError(error), true);
+        btn.disabled = false;
+        btn.textContent = 'إلغاء الطلب';
+        return;
+      }
+
+      showToast('تم إلغاء الطلب.');
+      renderClientOrderDetail(orderId);
+    }
+
+    // ==================== CREATOR SCREENS ====================
+    async function renderCreatorProfile() {
+      await loadCurrentUser();
+      const p = state.profile;
+      const missingPrices = !(Number(p.price_nopost) > 0 || Number(p.price_post) > 0);
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">ملفي الشخصي كصانع محتوى</h2>
+            <p class="section-sub">حدّث بياناتك وأسعار باقاتك لتظهر لأصحاب الأعمال</p>
+          </div>
+        </div>
+
+        ${missingPrices ? `
+          <div class="alert alert-warning">
+            <strong>تنبيه:</strong> لن يتمكن أصحاب الأعمال من رؤيتك في قائمة صنّاع المحتوى حتى تقوم بتحديد سعر واحد على الأقل (بدون نشر أو مع نشر) وتفعيل حسابك.
+          </div>
+        ` : ''}
+
+        ${!p.active ? `
+          <div class="alert alert-info">
+            حسابك غير مفعّل للظهور حالياً. فعّل خيار "متاح لاستقبال الطلبات" أدناه ليظهر ملفك للعملاء.
+          </div>
+        ` : ''}
+
+        <div class="card" style="max-width: 640px;">
+          <div id="profile-save-msg"></div>
+          <form onsubmit="saveCreatorProfile(event)">
+            <div class="form-group">
+              <label class="form-label">الاسم الظاهر للعملاء</label>
+              <input type="text" id="prof-name" class="form-control" required value="${esc(p.full_name || '')}" />
+            </div>
+
+            <div class="role-grid">
+              <div class="form-group">
+                <label class="form-label">المدينة / البلدة</label>
+                <input type="text" id="prof-city" class="form-control" placeholder="مثال: الناصرة، حيفا، أم الفحم..." value="${esc(p.city || '')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">مجال المحتوى (Niche)</label>
+                <input type="text" id="prof-niche" class="form-control" placeholder="مثال: مطاعم، أزياء، تقنية، لايف ستايل..." value="${esc(p.niche || '')}" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">نبذة تعريفية عنك وعن أسلوبك</label>
+              <textarea id="prof-bio" class="form-control" placeholder="اكتب نبذة قصيرة تشجع أصحاب الأعمال على العمل معك...">${esc(p.bio || '')}</textarea>
+            </div>
+
+            <div class="role-grid">
+              <div class="form-group">
+                <label class="form-label">سعر فيديو بدون نشر (₪)</label>
+                <input type="number" id="prof-nopost" class="form-control" min="0" step="1" placeholder="مثال: 250" value="${esc(p.price_nopost ?? '')}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">سعر فيديو + نشر بحسابك (₪)</label>
+                <input type="number" id="prof-post" class="form-control" min="0" step="1" placeholder="مثال: 450" value="${esc(p.price_post ?? '')}" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="toggle-switch">
+                <input type="checkbox" id="prof-active" ${p.active ? 'checked' : ''} />
+                <span>متاح لاستقبال الطلبات (إظهار الملف لأصحاب الأعمال)</span>
+              </label>
+            </div>
+
+            <button type="submit" id="btn-save-prof" class="btn btn-primary btn-block">حفظ التغييرات</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function saveCreatorProfile(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-prof');
+      const msgBox = document.getElementById('profile-save-msg');
+      msgBox.innerHTML = '';
+      btn.disabled = true;
+      btn.textContent = 'جاري الحفظ...';
+
+      const full_name = document.getElementById('prof-name').value.trim();
+      const city = document.getElementById('prof-city').value.trim();
+      const niche = document.getElementById('prof-niche').value.trim();
+      const bio = document.getElementById('prof-bio').value.trim();
+      const rawNoPost = document.getElementById('prof-nopost').value;
+      const rawPost = document.getElementById('prof-post').value;
+      const price_nopost = rawNoPost === '' ? null : parseInt(rawNoPost, 10);
+      const price_post = rawPost === '' ? null : parseInt(rawPost, 10);
+      const active = document.getElementById('prof-active').checked;
+
+      const { error } = await sb
+        .from('profiles')
+        .update({ full_name, city, niche, bio, price_nopost, price_post, active })
+        .eq('id', state.user.id);
+
+      if (error) {
+        msgBox.innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'حفظ التغييرات';
+        return;
+      }
+
+      showToast('تم حفظ بيانات ملفك الشخصي بنجاح!');
+      await renderCreatorProfile();
+    }
+
+    async function renderCreatorOrders() {
+      renderLoading('جاري تحميل الطلبات الواردة...');
+      const p = state.profile;
+      const missingPrices = !(Number(p.price_nopost) > 0 || Number(p.price_post) > 0);
+
+      const { data: orders, error } = await sb
+        .from('orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        document.getElementById('app').innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        return;
+      }
+
+      let html = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">الطلبات الواردة</h2>
+            <p class="section-sub">إدارة طلبات الفيديو وتسليم الأعمال</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('creator-profile')">تعديل الأسعار والملف</button>
+        </div>
+      `;
+
+      if (missingPrices) {
+        html += `
+          <div class="alert alert-warning">
+            <strong>تنبيه:</strong> لم تقم بتحديد أسعارك بعد، ولن يظهر حسابك للعملاء حتى تضيف الأسعار في <a href="#creator-profile" style="text-decoration:underline; font-weight:700;">ملفك الشخصي</a>.
+          </div>
+        `;
+      }
+
+      if (!orders || !orders.length) {
+        html += `
+          <div class="empty-state">
+            <h3>لا توجد طلبات واردة حالياً</h3>
+            <p>تأكد من اكتمال ملفك الشخصي وتحديد أسعار تنافسية لجذب أصحاب الأعمال.</p>
+          </div>
+        `;
+      } else {
+        for (const o of orders) {
+          html += `
+            <div class="card order-item" onclick="navigate('creator-order/${esc(o.id)}')">
+              <div class="order-row-top">
+                <div class="order-title">${esc(o.product)}</div>
+                <span class="badge badge-${esc(o.status)}">${esc(STATUS_LABELS[o.status] || o.status)}</span>
+              </div>
+              <div class="order-sub">
+                <span>الباقة: ${esc(PACKAGE_LABELS[o.package] || o.package)}</span>
+                <span>قيمة الطلب: <strong>${esc(o.price)} ₪</strong></span>
+                <span>${esc(formatDate(o.created_at))}</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      document.getElementById('app').innerHTML = html;
+    }
+
+    async function renderCreatorOrderDetail(orderId) {
+      renderLoading('جاري تحميل تفاصيل الطلب...');
+      const [orderRes, eventsRes] = await Promise.all([
+        sb.from('orders').select('*').eq('id', orderId).single(),
+        sb.from('order_events').select('*').eq('order_id', orderId).order('created_at', { ascending: true })
+      ]);
+
+      if (orderRes.error || !orderRes.data) {
+        document.getElementById('app').innerHTML = `
+          <div class="alert alert-error">${esc(formatError(orderRes.error || 'الطلب غير موجود'))}</div>
+          <button class="btn btn-outline" onclick="navigate('creator-orders')">رجوع للطلبات</button>
+        `;
+        return;
+      }
+
+      const order = orderRes.data;
+      const events = eventsRes.data || [];
+
+      const revisionEvents = events.filter(e => e.to_status === 'revision' && e.note);
+      const latestRevisionNote = revisionEvents.length ? revisionEvents[revisionEvents.length - 1].note : null;
+
+      let signedVideoUrl = null;
+      if (order.delivery_path) {
+        const { data: urlData } = await sb.storage.from('deliveries').createSignedUrl(order.delivery_path, 3600);
+        if (urlData?.signedUrl) signedVideoUrl = urlData.signedUrl;
+      }
+
+      const canUpload = order.status === 'paid_held' || order.status === 'revision';
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">${esc(order.product)}</h2>
+            <p class="section-sub">قيمة الطلب: <strong>${esc(order.price)} ₪</strong></p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('creator-orders')">← الطلبات الواردة</button>
+        </div>
+
+        ${order.status === 'revision' && latestRevisionNote ? `
+          <div class="alert alert-warning">
+            <strong>ملاحظة التعديل من العميل:</strong>
+            <div style="margin-top: 4px; white-space: pre-wrap;">${esc(latestRevisionNote)}</div>
+          </div>
+        ` : ''}
+
+        ${order.status === 'ordered' ? `
+          <div class="alert alert-info">
+            هذا الطلب بانتظار تأكيد حجز الدفع من الإدارة. سيظهر لك نموذج رفع الفيديو فور تأكيد الدفع.
+          </div>
+        ` : ''}
+
+        <div class="card">
+          <div class="order-row-top" style="margin-bottom: 12px;">
+            <span class="badge badge-${esc(order.status)}">${esc(STATUS_LABELS[order.status] || order.status)}</span>
+            <span>${esc(formatDate(order.created_at))}</span>
+          </div>
+          <div class="order-sub" style="margin-bottom: 12px;">
+            <span>الباقة: <strong>${esc(PACKAGE_LABELS[order.package] || order.package)}</strong></span>
+          </div>
+          <div class="form-label">تعليمات الإعلان المطلوبة (Brief):</div>
+          <div class="timeline-note" style="white-space: pre-wrap;">${esc(order.brief)}</div>
+        </div>
+
+        ${canUpload ? `
+          <div class="card" style="border-color: var(--violet);">
+            <h3 style="margin-bottom: 6px;">${order.status === 'revision' ? 'رفع النسخة المعدّلة من الفيديو' : 'تسليم الفيديو النهائي'}</h3>
+            <p class="section-sub" style="margin-bottom: 14px;">الصيغ المدعومة: MP4, MOV, WebM (الحد الأقصى 50 ميجابايت).</p>
+            <div id="upload-feedback"></div>
+            <div class="form-group">
+              <input type="file" id="delivery-file" class="form-control" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm" onchange="validateDeliveryFile(this)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ملاحظة التسليم (اختياري)</label>
+              <input type="text" id="delivery-note" class="form-control" placeholder="مثال: تم تصوير الفيديو بجودة عالية حسب المطلوب" />
+            </div>
+            <button type="button" id="btn-upload-delivery" class="btn btn-primary btn-block" onclick="uploadAndDeliver('${esc(order.id)}')">
+              رفع الفيديو وتأكيد التسليم
+            </button>
+          </div>
+        ` : ''}
+
+        ${signedVideoUrl ? `
+          <div class="card">
+            <div class="order-row-top">
+              <h3>الفيديو المرفوع</h3>
+              <a class="btn btn-outline btn-sm" href="${esc(signedVideoUrl)}" download target="_blank" rel="noopener">تحميل الفيديو ⬇</a>
+            </div>
+            <div class="video-wrap">
+              <video controls src="${esc(signedVideoUrl)}"></video>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="card">
+          <h3>سجل حالة الطلب</h3>
+          ${events.length ? `
+            <div class="timeline">
+              ${events.map(ev => `
+                <div class="timeline-item">
+                  <div><strong>${esc(STATUS_LABELS[ev.to_status] || ev.to_status)}</strong></div>
+                  <div class="timeline-time">${esc(formatDate(ev.created_at))}</div>
+                  ${ev.note ? `<div class="timeline-note">${esc(ev.note)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="section-sub" style="margin-top:8px;">لا توجد أحداث مسجلة بعد.</p>`}
+        </div>
+      `;
+    }
+
+    function validateDeliveryFile(input) {
+      const fb = document.getElementById('upload-feedback');
+      fb.innerHTML = '';
+      const file = input.files?.[0];
+      if (!file) return;
+
+      const maxBytes = 50 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        fb.innerHTML = `<div class="alert alert-error">حجم الملف (${(file.size / (1024 * 1024)).toFixed(1)} MB) يتجاوز الحد الأقصى المسموح وهو 50 ميجابايت.</div>`;
+        input.value = '';
+        return;
+      }
+
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['mp4', 'mov', 'webm'].includes(ext)) {
+        fb.innerHTML = `<div class="alert alert-error">صيغة الملف غير مدعومة. يرجى اختيار ملف MP4 أو MOV أو WebM.</div>`;
+        input.value = '';
+      }
+    }
+
+    async function uploadAndDeliver(orderId) {
+      const fileInput = document.getElementById('delivery-file');
+      const noteInput = document.getElementById('delivery-note');
+      const fb = document.getElementById('upload-feedback');
+      const btn = document.getElementById('btn-upload-delivery');
+
+      fb.innerHTML = '';
+      const file = fileInput.files?.[0];
+      if (!file) {
+        fb.innerHTML = `<div class="alert alert-error">يرجى اختيار ملف الفيديو أولاً.</div>`;
+        return;
+      }
+
+      const maxBytes = 50 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        fb.innerHTML = `<div class="alert alert-error">حجم الملف يتجاوز 50 ميجابايت. يرجى ضغط الفيديو والمحاولة مرة أخرى.</div>`;
+        return;
+      }
+
+      const ext = file.name.split('.').pop().toLowerCase();
+      if (!['mp4', 'mov', 'webm'].includes(ext)) {
+        fb.innerHTML = `<div class="alert alert-error">صيغة الملف غير مدعومة. المسموح فقط: mp4, mov, webm.</div>`;
+        return;
+      }
+
+      const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${orderId}/${Date.now()}_${safeFileName}`;
+
+      btn.disabled = true;
+      btn.textContent = 'جاري رفع الفيديو... يرجى الانتظار';
+      fb.innerHTML = `<div class="alert alert-info">جاري رفع الملف (${(file.size / (1024 * 1024)).toFixed(1)} MB)... لا تغلق الصفحة.</div>`;
+
+      const { error: uploadErr } = await sb.storage
+        .from('deliveries')
+        .upload(path, file, { contentType: file.type || undefined });
+
+      if (uploadErr) {
+        fb.innerHTML = `<div class="alert alert-error">${esc(formatError(uploadErr))}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'رفع الفيديو وتأكيد التسليم';
+        return;
+      }
+
+      btn.textContent = 'جاري تحديث حالة الطلب...';
+      const note = noteInput.value.trim() || 'تم رفع وتسليم الفيديو';
+
+      const { error: rpcErr } = await sb.rpc('advance_order', {
+        p_order: orderId,
+        p_to: 'delivered',
+        p_note: note,
+        p_path: path
+      });
+
+      if (rpcErr) {
+        fb.innerHTML = `<div class="alert alert-error">${esc(formatError(rpcErr))}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'رفع الفيديو وتأكيد التسليم';
+        return;
+      }
+
+      showToast('تم رفع الفيديو وتسليم الطلب بنجاح!');
+      renderCreatorOrderDetail(orderId);
+    }
+
+    // ==================== ADMIN SCREENS ====================
+    async function renderAdminDashboard() {
+      renderLoading('جاري تحميل بيانات الإدارة...');
+      const [ordersRes, profilesRes] = await Promise.all([
+        sb.from('orders').select('*').order('created_at', { ascending: false }),
+        sb.from('profiles').select('id, full_name, role')
+      ]);
+
+      if (ordersRes.error) {
+        document.getElementById('app').innerHTML = `<div class="alert alert-error">${esc(formatError(ordersRes.error))}</div>`;
+        return;
+      }
+
+      const orders = ordersRes.data || [];
+      const pMap = {};
+      (profilesRes.data || []).forEach(p => { pMap[p.id] = p.full_name || p.id; });
+
+      const counts = {
+        ordered: 0,
+        paid_held: 0,
+        delivered: 0,
+        revision: 0,
+        approved: 0,
+        cancelled: 0
+      };
+      let approvedTotal = 0;
+
+      for (const o of orders) {
+        if (counts[o.status] !== undefined) counts[o.status]++;
+        if (o.status === 'approved') approvedTotal += Number(o.price || 0);
+      }
+
+      const filteredOrders = state.adminFilter === 'all'
+        ? orders
+        : orders.filter(o => o.status === state.adminFilter);
+
+      const filterStatuses = ['all', 'ordered', 'paid_held', 'delivered', 'revision', 'approved', 'cancelled'];
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">لوحة تحكم الإدارة</h2>
+            <p class="section-sub">متابعة الطلبات، تأكيد المدفوعات المحجوزة، ومراقبة الأداء</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('admin-users')">إدارة المستخدمين</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card highlight">
+            <div class="stat-label">إجمالي الطلبات المقبولة</div>
+            <div class="stat-val">${esc(approvedTotal)} ₪</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${esc(STATUS_LABELS.ordered)}</div>
+            <div class="stat-val">${counts.ordered}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${esc(STATUS_LABELS.paid_held)}</div>
+            <div class="stat-val">${counts.paid_held}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${esc(STATUS_LABELS.delivered)}</div>
+            <div class="stat-val">${counts.delivered}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${esc(STATUS_LABELS.revision)}</div>
+            <div class="stat-val">${counts.revision}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${esc(STATUS_LABELS.approved)}</div>
+            <div class="stat-val">${counts.approved}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">${esc(STATUS_LABELS.cancelled)}</div>
+            <div class="stat-val">${counts.cancelled}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">إجمالي الطلبات</div>
+            <div class="stat-val">${orders.length}</div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          ${filterStatuses.map(st => `
+            <button class="filter-chip ${state.adminFilter === st ? 'active' : ''}" onclick="setAdminFilter('${st}')">
+              ${st === 'all' ? `الكل (${orders.length})` : `${esc(STATUS_LABELS[st])} (${counts[st]})`}
+            </button>
+          `).join('')}
+        </div>
+
+        ${!filteredOrders.length ? `
+          <div class="empty-state">
+            <h3>لا توجد طلبات ضمن هذا التصنيف</h3>
+          </div>
+        ` : filteredOrders.map(o => `
+          <div class="card" style="margin-bottom: 14px;">
+            <div class="order-row-top">
+              <div>
+                <a href="#admin-order/${esc(o.id)}" class="order-title" style="color: var(--ink); text-decoration: underline;">
+                  ${esc(o.product)}
+                </a>
+                <div class="order-sub" style="margin-top: 4px;">
+                  <span>العميل: <strong>${esc(pMap[o.client_id] || '—')}</strong></span>
+                  <span>صانع المحتوى: <strong>${esc(pMap[o.creator_id] || '—')}</strong></span>
+                  <span>الباقة: ${esc(PACKAGE_LABELS[o.package] || o.package)}</span>
+                  <span>المبلغ: <strong>${esc(o.price)} ₪</strong></span>
+                  <span>${esc(formatDate(o.created_at))}</span>
+                </div>
+              </div>
+              <span class="badge badge-${esc(o.status)}">${esc(STATUS_LABELS[o.status] || o.status)}</span>
+            </div>
+
+            <div class="flex-actions">
+              <button class="btn btn-outline btn-sm" onclick="navigate('admin-order/${esc(o.id)}')">التفاصيل والفيديو</button>
+              ${renderAdminOrderButtons(o)}
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function renderAdminOrderButtons(order) {
+      let btns = '';
+      if (order.status === 'ordered') {
+        btns += `<button class="btn btn-primary btn-sm" onclick="adminAdvance('${esc(order.id)}', 'paid_held')">تأكيد الدفع (محجوز)</button>`;
+      }
+      if (order.status === 'delivered') {
+        btns += `<button class="btn btn-mint btn-sm" onclick="adminAdvance('${esc(order.id)}', 'approved')">اعتماد كـ مقبول</button>`;
+      }
+      if (['ordered', 'paid_held', 'delivered', 'revision'].includes(order.status)) {
+        btns += `<button class="btn btn-danger btn-sm" onclick="adminAdvance('${esc(order.id)}', 'cancelled')">إلغاء الطلب</button>`;
+      }
+      return btns;
+    }
+
+    function setAdminFilter(filter) {
+      state.adminFilter = filter;
+      renderAdminDashboard();
+    }
+
+    async function adminAdvance(orderId, toStatus, refreshDetail = false) {
+      const noteMap = {
+        paid_held: 'تم تأكيد الدفع وحجز المبلغ من قبل الإدارة',
+        approved: 'تم اعتماد التسليم من قبل الإدارة',
+        cancelled: 'تم إلغاء الطلب من قبل الإدارة'
+      };
+
+      const { error } = await sb.rpc('advance_order', {
+        p_order: orderId,
+        p_to: toStatus,
+        p_note: noteMap[toStatus] || '',
+        p_path: null
+      });
+
+      if (error) {
+        showToast(formatError(error), true);
+        return;
+      }
+
+      showToast(`تم تحديث حالة الطلب إلى: ${STATUS_LABELS[toStatus]}`);
+      if (refreshDetail) {
+        renderAdminOrderDetail(orderId);
+      } else {
+        renderAdminDashboard();
+      }
+    }
+
+    async function renderAdminOrderDetail(orderId) {
+      renderLoading('جاري تحميل تفاصيل الطلب...');
+      const [orderRes, eventsRes, profilesRes] = await Promise.all([
+        sb.from('orders').select('*').eq('id', orderId).single(),
+        sb.from('order_events').select('*').eq('order_id', orderId).order('created_at', { ascending: true }),
+        sb.from('profiles').select('id, full_name')
+      ]);
+
+      if (orderRes.error || !orderRes.data) {
+        document.getElementById('app').innerHTML = `
+          <div class="alert alert-error">${esc(formatError(orderRes.error || 'الطلب غير موجود'))}</div>
+          <button class="btn btn-outline" onclick="navigate('admin')">رجوع للوحة الإدارة</button>
+        `;
+        return;
+      }
+
+      const order = orderRes.data;
+      const events = eventsRes.data || [];
+      const pMap = {};
+      (profilesRes.data || []).forEach(p => { pMap[p.id] = p.full_name || p.id; });
+
+      let signedVideoUrl = null;
+      if (order.delivery_path) {
+        const { data: urlData } = await sb.storage.from('deliveries').createSignedUrl(order.delivery_path, 3600);
+        if (urlData?.signedUrl) signedVideoUrl = urlData.signedUrl;
+      }
+
+      let actionBtns = '';
+      if (order.status === 'ordered') {
+        actionBtns += `<button class="btn btn-primary" onclick="adminAdvance('${esc(order.id)}', 'paid_held', true)">تأكيد الدفع (محجوز)</button>`;
+      }
+      if (order.status === 'delivered') {
+        actionBtns += `<button class="btn btn-mint" onclick="adminAdvance('${esc(order.id)}', 'approved', true)">اعتماد الفيديو (مقبول)</button>`;
+      }
+      if (['ordered', 'paid_held', 'delivered', 'revision'].includes(order.status)) {
+        actionBtns += `<button class="btn btn-danger" onclick="adminAdvance('${esc(order.id)}', 'cancelled', true)">إلغاء الطلب</button>`;
+      }
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">${esc(order.product)}</h2>
+            <p class="section-sub">رقم الطلب: <span dir="ltr">${esc(order.id)}</span></p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('admin')">← لوحة الإدارة</button>
+        </div>
+
+        <div class="card">
+          <div class="order-row-top" style="margin-bottom: 12px;">
+            <span class="badge badge-${esc(order.status)}">${esc(STATUS_LABELS[order.status] || order.status)}</span>
+            <strong>${esc(order.price)} ₪</strong>
+          </div>
+          <div class="order-sub" style="margin-bottom: 14px;">
+            <span>صاحب العمل: <strong>${esc(pMap[order.client_id] || '—')}</strong></span>
+            <span>صانع المحتوى: <strong>${esc(pMap[order.creator_id] || '—')}</strong></span>
+            <span>الباقة: ${esc(PACKAGE_LABELS[order.package] || order.package)}</span>
+          </div>
+          <div class="form-label">تفاصيل الطلب (Brief):</div>
+          <div class="timeline-note" style="white-space: pre-wrap;">${esc(order.brief)}</div>
+
+          ${actionBtns ? `<div class="flex-actions" style="margin-top: 16px;">${actionBtns}</div>` : ''}
+        </div>
+
+        ${signedVideoUrl ? `
+          <div class="card">
+            <div class="order-row-top">
+              <h3>الفيديو المسلّم</h3>
+              <a class="btn btn-lime btn-sm" href="${esc(signedVideoUrl)}" download target="_blank" rel="noopener">تحميل الفيديو ⬇</a>
+            </div>
+            <div class="video-wrap">
+              <video controls src="${esc(signedVideoUrl)}"></video>
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="card">
+          <h3>سجل حالة الطلب</h3>
+          ${events.length ? `
+            <div class="timeline">
+              ${events.map(ev => `
+                <div class="timeline-item">
+                  <div><strong>${esc(STATUS_LABELS[ev.to_status] || ev.to_status)}</strong></div>
+                  <div class="timeline-time">${esc(formatDate(ev.created_at))}</div>
+                  ${ev.note ? `<div class="timeline-note">${esc(ev.note)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="section-sub" style="margin-top:8px;">لا توجد أحداث مسجلة.</p>`}
+        </div>
+      `;
+    }
+
+    async function renderAdminUsers() {
+      renderLoading('جاري تحميل قائمة المستخدمين...');
+      const { data: users, error } = await sb
+        .from('profiles')
+        .select('*')
+        .order('full_name', { ascending: true });
+
+      if (error) {
+        document.getElementById('app').innerHTML = `<div class="alert alert-error">${esc(formatError(error))}</div>`;
+        return;
+      }
+
+      document.getElementById('app').innerHTML = `
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">إدارة المستخدمين</h2>
+            <p class="section-sub">عرض جميع الحسابات وتفعيل أو تعطيل الظهور</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('admin')">← لوحة الإدارة</button>
+        </div>
+
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الدور</th>
+                <th>المدينة / المجال</th>
+                <th>الأسعار (₪)</th>
+                <th>الحالة (نشط)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(users || []).map(u => `
+                <tr>
+                  <td><strong>${esc(u.full_name || 'بدون اسم')}</strong></td>
+                  <td><span class="pill ${u.role === 'creator' ? 'niche' : ''}">${esc(ROLE_LABELS[u.role] || u.role)}</span></td>
+                  <td>${esc([u.city, u.niche].filter(Boolean).join(' • ') || '—')}</td>
+                  <td>${u.role === 'creator' ? `${esc(u.price_nopost ?? '—')} / ${esc(u.price_post ?? '—')}` : '—'}</td>
+                  <td>
+                    <label class="toggle-switch">
+                      <input type="checkbox" ${u.active ? 'checked' : ''} onchange="toggleUserActive('${esc(u.id)}', this.checked)" />
+                      <span>${u.active ? 'مفعّل' : 'معطّل'}</span>
+                    </label>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function toggleUserActive(userId, active) {
+      const { error } = await sb
+        .from('profiles')
+        .update({ active })
+        .eq('id', userId);
+
+      if (error) {
+        showToast(formatError(error), true);
+        renderAdminUsers();
+        return;
+      }
+
+      showToast(active ? 'تم تفعيل المستخدم بنجاح.' : 'تم تعطيل المستخدم.');
+      renderAdminUsers();
+    }
+
+    // ==================== ROUTER ====================
+    async function renderRoute() {
+      renderNav();
+      const hash = window.location.hash.replace(/^#/, '');
+
+      if (!state.user || !state.profile) {
+        renderAuthScreen();
+        return;
+      }
+
+      const role = state.profile.role;
+
+      if (role === 'client') {
+        if (hash.startsWith('order-new/')) {
+          const creatorId = hash.slice('order-new/'.length);
+          await renderClientOrderForm(creatorId);
+        } else if (hash.startsWith('order/')) {
+          const orderId = hash.slice('order/'.length);
+          await renderClientOrderDetail(orderId);
+        } else if (hash === 'orders') {
+          await renderClientOrders();
+        } else {
+          await renderClientCreators();
+        }
+      } else if (role === 'creator') {
+        if (hash === 'creator-profile') {
+          await renderCreatorProfile();
+        } else if (hash.startsWith('creator-order/')) {
+          const orderId = hash.slice('creator-order/'.length);
+          await renderCreatorOrderDetail(orderId);
+        } else {
+          await renderCreatorOrders();
+        }
+      } else if (role === 'admin') {
+        if (hash === 'admin-users') {
+          await renderAdminUsers();
+        } else if (hash.startsWith('admin-order/')) {
+          const orderId = hash.slice('admin-order/'.length);
+          await renderAdminOrderDetail(orderId);
+        } else {
+          await renderAdminDashboard();
+        }
+      } else {
+        document.getElementById('app').innerHTML = `<div class="alert alert-error">دور المستخدم غير معروف.</div>`;
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+
+    (async function init() {
+      await loadCurrentUser();
+      await renderRoute();
+    })();
+  </script>
+</body>
+</html>
