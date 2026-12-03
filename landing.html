@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تمام ريل TamamReel | إعلانك، بطريقتك</title>
+  <meta name="description" content="سوق فيديوهات UGC إعلانية من مبدعين عرب في إسرائيل بأسعار ثابتة وواضحة. اختر مبدعًا، اختر الباقة، واستلم الفيديو خلال 7 أيام." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #5938D6;
+      --purple-dark: #4527B5;
+      --purple-soft: rgba(89, 56, 214, 0.08);
+      --ink: #171629;
+      --ink-muted: #4E4D63;
+      --lime: #C7F36B;
+      --bg: #F8F6F2;
+      --white: #FFFFFF;
+      --border: #ECE5D8;
+      --mint: #12B8A0;
+      --mint-soft: rgba(18, 184, 160, 0.12);
+      --danger-soft: rgba(217, 70, 70, 0.08);
+      --danger-ink: #A62626;
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 4px 16px rgba(23, 22, 41, 0.05);
+      --shadow-md: 0 12px 32px rgba(23, 22, 41, 0.08);
+      --font-heading: 'Changa', 'Rubik', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Rubik', sans-serif;
+      --font-num: 'Rubik', 'IBM Plex Sans Arabic', sans-serif;
+      --font-logo: 'Lalezar', 'Rubik', sans-serif;
+    }
+
+    html[lang="he"] {
+      --font-heading: 'Rubik', sans-serif;
+      --font-body: 'Rubik', sans-serif;
+      --font-logo: 'Rubik', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      overflow-x: hidden;
+      padding-block-start: 84px;
+    }
+
+    img, svg {
+      display: block;
+      max-inline-size: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 3px;
+    }
+
+    .num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .container {
+      inline-size: 100%;
+      max-inline-size: 1120px;
+      margin-inline: auto;
+      padding-inline: 18px;
+    }
+
+    /* Sticky Pill Navbar */
+    .nav-wrap {
+      position: fixed;
+      inset-block-start: 12px;
+      inset-inline: 0;
+      z-index: 1000;
+      padding-inline: 14px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      pointer-events: auto;
+      max-inline-size: 1080px;
+      margin-inline: auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding-block: 8px;
+      padding-inline: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      inline-size: 38px;
+      block-size: 38px;
+      flex-shrink: 0;
+    }
+
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-name {
+      font-family: var(--font-logo);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-btn {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding-block: 6px;
+      padding-inline: 12px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--purple);
+      background: var(--white);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: var(--white);
+      padding-block: 13px;
+      padding-inline: 24px;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(89, 56, 214, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--purple-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding-block: 8px;
+      padding-inline: 15px;
+      font-size: 0.86rem;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--border);
+      padding-block: 13px;
+      padding-inline: 22px;
+      font-size: 1rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-lime {
+      background: var(--lime);
+      color: var(--ink);
+      padding-block: 13px;
+      padding-inline: 24px;
+      font-size: 1rem;
+    }
+
+    .btn-lime:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    /* Beta Banner */
+    .beta-strip {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: var(--radius-card);
+      padding-block: 11px;
+      padding-inline: 16px;
+      margin-block-start: 8px;
+      margin-block-end: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .beta-badge {
+      background: var(--lime);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding-block: 3px;
+      padding-inline: 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Sections */
+    section {
+      padding-block: 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding-block: 5px;
+      padding-inline: 13px;
+      border-radius: var(--radius-pill);
+      margin-block-end: 12px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      color: var(--ink);
+      line-height: 1.22;
+      font-weight: 800;
+    }
+
+    h1 {
+      font-size: clamp(1.95rem, 5vw, 3.15rem);
+      margin-block-end: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.55rem, 3.8vw, 2.3rem);
+      margin-block-end: 14px;
+    }
+
+    h3 {
+      font-size: 1.22rem;
+      margin-block-end: 8px;
+    }
+
+    .highlight-lime {
+      background: var(--lime);
+      color: var(--ink);
+      padding-inline: 8px;
+      padding-block: 1px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .lead {
+      font-size: clamp(1.04rem, 2.2vw, 1.2rem);
+      color: var(--ink-muted);
+      max-inline-size: 62ch;
+    }
+
+    /* Hero */
+    .hero {
+      padding-block-start: 10px;
+      padding-block-end: 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-block-start: 24px;
+      margin-block-end: 18px;
+    }
+
+    .hero-trust-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .hero-trust-notes span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-mint {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      display: inline-block;
+    }
+
+    /* Pure CSS/SVG Hero Visual Composition */
+    .hero-visual {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    .yt-browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-end: 14px;
+      margin-block-end: 14px;
+      border-block-end: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .yt-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .yt-dots i {
+      inline-size: 10px;
+      block-size: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      display: block;
+    }
+
+    .yt-dots i:first-child { background: #FF6B6B; }
+    .yt-dots i:nth-child(2) { background: #FFD166; }
+    .yt-dots i:nth-child(3) { background: var(--mint); }
+
+    .yt-search-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding-block: 4px;
+      padding-inline: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+      flex: 1;
+      max-inline-size: 260px;
+      text-align: center;
+    }
+
+    .yt-stage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .phone-frame {
+      background: var(--ink);
+      border-radius: 22px;
+      padding: 10px;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-block-size: 270px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-screen-art {
+      background: linear-gradient(155deg, #5938D6 0%, #2C1B75 100%);
+      border-radius: 15px;
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .phone-top-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .verified-chip {
+      background: var(--mint);
+      color: var(--ink);
+      padding-block: 2px;
+      padding-inline: 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+    }
+
+    .phone-play-center {
+      margin-block: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .play-circle {
+      inline-size: 52px;
+      block-size: 52px;
+      border-radius: 50%;
+      background: var(--lime);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .phone-caption-box {
+      background: rgba(23, 22, 41, 0.78);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+    }
+
+    .phone-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-block-start: 6px;
+      padding-block-start: 6px;
+      border-block-start: 1px solid rgba(255, 255, 255, 0.14);
+      font-weight: 700;
+    }
+
+    .phone-price-pill {
+      background: var(--lime);
+      color: var(--ink);
+      padding-block: 2px;
+      padding-inline: 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.76rem;
+    }
+
+    .yt-side-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .yt-mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .yt-thumb {
+      block-size: 46px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .yt-thumb-1 {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .yt-thumb-2 {
+      background: var(--mint-soft);
+      color: #0B7A6A;
+    }
+
+    .yt-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .yt-bar-skeleton {
+      block-size: 6px;
+      inline-size: 72%;
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* Pain Section */
+    .pain-card {
+      border-inline-start: 5px solid var(--danger-ink);
+    }
+
+    .pain-tag {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding-block: 3px;
+      padding-inline: 10px;
+      border-radius: var(--radius-pill);
+      margin-block-end: 10px;
+    }
+
+    .chat-bubble {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-block-start: 12px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Idea Banner */
+    .idea-box {
+      background: var(--purple);
+      color: var(--white);
+      border-radius: var(--radius-card);
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .idea-box h2 {
+      color: var(--white);
+    }
+
+    .idea-box p {
+      color: rgba(255, 255, 255, 0.9);
+      max-inline-size: 64ch;
+      font-size: 1.06rem;
+    }
+
+    .idea-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block-start: 20px;
+    }
+
+    .idea-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      padding-block: 7px;
+      padding-inline: 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* Steps */
+    .step-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-num {
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 12px;
+      background: var(--purple);
+      color: var(--white);
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
+      margin-block-end: 4px;
+    }
+
+    /* Packages */
+    .pkg-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pkg-card.featured {
+      border: 2px solid var(--purple);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pkg-header {
+      border-block-end: 1px solid var(--border);
+      padding-block-end: 16px;
+    }
+
+    .pkg-badge {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding-block: 3px;
+      padding-inline: 11px;
+      border-radius: var(--radius-pill);
+      margin-block-end: 8px;
+    }
+
+    .pkg-badge.neutral {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+    }
+
+    .pkg-price {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--purple);
+      font-family: var(--font-heading);
+      margin-block-start: 6px;
+    }
+
+    .pkg-price small {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.96rem;
+    }
+
+    .check-icon {
+      inline-size: 20px;
+      block-size: 20px;
+      border-radius: 50%;
+      background: var(--mint-soft);
+      color: #0B7A6A;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-block-start: 3px;
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+
+    .addons-box {
+      background: var(--white);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px 24px;
+      margin-block-start: 18px;
+    }
+
+    .addons-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block-start: 10px;
+    }
+
+    .addon-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding-block: 6px;
+      padding-inline: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Creators Section */
+    .creators-wrap {
+      background: var(--ink);
+      color: var(--white);
+      border-radius: var(--radius-card);
+      padding: 32px 24px;
+    }
+
+    .creators-wrap h2, .creators-wrap h3 {
+      color: var(--white);
+    }
+
+    .creators-wrap .lead {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .creator-perks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-block: 22px;
+    }
+
+    .creator-perk {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .creator-perk strong {
+      color: var(--lime);
+      display: block;
+      font-size: 1.05rem;
+      margin-block-end: 4px;
+    }
+
+    .creator-perk span {
+      font-size: 0.92rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* Fit / Not Fit */
+    .fit-yes {
+      border-top: 5px solid var(--mint);
+    }
+
+    .fit-no {
+      border-top: 5px solid var(--ink-muted);
+      background: #FCFBF9;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-inline-size: 840px;
+      margin-inline: auto;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      inline-size: 100%;
+      background: transparent;
+      border: 0;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: start;
+      font-family: var(--font-heading);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-btn:hover {
+      color: var(--purple);
+    }
+
+    .faq-plus {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-family: var(--font-num);
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-item[data-open="true"] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--purple);
+      color: var(--white);
+      border-color: var(--purple);
+    }
+
+    .faq-panel {
+      padding-inline: 22px;
+      padding-block-end: 18px;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      display: none;
+    }
+
+    .faq-item[data-open="true"] .faq-panel {
+      display: block;
+    }
+
+    /* Waitlist Form Section */
+    .waitlist-card {
+      max-inline-size: 680px;
+      margin-inline: auto;
+      border: 2px solid var(--purple);
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-block-start: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-block-end: 6px;
+      color: var(--ink);
+    }
+
+    .input-control {
+      inline-size: 100%;
+      padding-block: 12px;
+      padding-inline: 15px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--purple);
+      background: var(--white);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-option {
+      position: relative;
+    }
+
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-block: 12px;
+      padding-inline: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+    }
+
+    .radio-option input:checked + .radio-label {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .radio-option input:focus-visible + .radio-label {
+      outline: 3px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .form-success {
+      display: none;
+      background: var(--mint-soft);
+      border: 1.5px solid var(--mint);
+      border-radius: 16px;
+      padding: 20px;
+      margin-block-start: 16px;
+      text-align: center;
+    }
+
+    .form-success.visible {
+      display: block;
+    }
+
+    .wa-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-block-start: 14px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .wa-placeholder span[aria-disabled="true"] {
+      text-decoration: underline;
+      text-decoration-style: dashed;
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    /* Footer */
+    footer {
+      border-block-start: 1.5px solid var(--border);
+      padding-block: 32px;
+      margin-block-start: 32px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--purple);
+      text-decoration: underline;
+    }
+
+    /* Policy Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 22, 41, 0.6);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-card);
+      max-inline-size: 520px;
+      inline-size: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .creator-perks {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: start;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 36px;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .creator-perks {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1) Sticky Pill Navbar -->
+  <div class="nav-wrap">
+    <nav class="navbar" aria-label="التنقل الرئيسي">
+      <a href="#top" class="brand">
+        <svg class="brand-icon" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="17" fill="#5938D6" />
+          <path d="M16 31L26 41L47 19" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M37 35L51 43L37 51Z" fill="#C7F36B" />
+        </svg>
+        <span class="brand-text-wrap">
+          <span class="brand-name" data-i18n="brandName">تمام ريل</span>
+          <span class="brand-tagline" data-i18n="brandTagline">إعلانك، بطريقتك</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#idea" data-i18n="navIdea">الفكرة</a></li>
+        <li><a href="#how" data-i18n="navHow">كيف يعمل</a></li>
+        <li><a href="#packages" data-i18n="navPackages">الباقات</a></li>
+        <li><a href="#faq" data-i18n="navFaq">أسئلة</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="langToggle" class="lang-btn" aria-label="تبديل اللغة">עברית</button>
+        <a href="#join" class="btn btn-primary btn-sm" data-i18n="navCta">انضم الآن</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top">
+    <div class="container">
+      <!-- Honest Beta Strip (Replaces fabricated testimonials/metrics) -->
+      <div class="beta-strip" role="status">
+        <span class="beta-badge" data-i18n="betaBadge">إطلاق تجريبي</span>
+        <span data-i18n="betaText">مرحلة الإطلاق التجريبي: انضم الآن لتكون من أوائل المبدعين</span>
+      </div>
+    </div>
+
+    <!-- 2) Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-eyebrow" data-i18n="heroEyebrow">سوق UGC للمبدعين العرب في إسرائيل</span>
+          <h1>
+            <span data-i18n="heroTitleBefore">فيديو إعلاني من مبدع عربي، </span>
+            <span class="highlight-lime" data-i18n="heroTitleHighlight">بسعر واضح</span>
+            <span data-i18n="heroTitleAfter"> من أول نظرة</span>
+          </h1>
+          <p class="lead" data-i18n="heroSub">
+            اختر مبدعًا، اختر الباقة، واستلم الفيديو خلال 7 أيام
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#join" class="btn btn-primary" data-role-select="business" data-i18n="heroCtaBusiness">اطلب فيديو</a>
+            <a href="#join" class="btn btn-outline" data-role-select="creator" data-i18n="heroCtaCreator">انضم كمبدع</a>
+          </div>
+
+          <div class="hero-trust-notes">
+            <span><i class="dot-mint" aria-hidden="true"></i> <span data-i18n="heroTrust1">باقتان واضحتان: بدون نشر أو مع نشر</span></span>
+            <span><i class="dot-mint" aria-hidden="true"></i> <span data-i18n="heroTrust2">دفع محمي حتى قبول الفيديو</span></span>
+          </div>
+        </div>
+
+        <!-- Pure CSS/SVG YouTube-Style Phone & Grid Composition -->
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="yt-browser-bar">
+            <div class="yt-dots"><i></i><i></i><i></i></div>
+            <div class="yt-search-pill">TamamReel • UGC Marketplace</div>
+            <span class="verified-chip" data-i18n="mockVerified">موثّق</span>
+          </div>
+
+          <div class="yt-stage">
+            <!-- Vertical Phone Preview -->
+            <div class="phone-frame">
+              <div class="phone-screen-art">
+                <div class="phone-top-tag">
+                  <span>9:16 REEL</span>
+                  <span class="verified-chip" data-i18n="mockDays">7 أيام</span>
+                </div>
+
+                <div class="phone-play-center">
+                  <div class="play-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#171629">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <span style="font-size:0.76rem;font-weight:700;" data-i18n="mockCreatorRole">مراجعة منتج • لهجة محلية</span>
+                </div>
+
+                <div class="phone-caption-box">
+                  <div style="font-weight:700;" data-i18n="mockPkgLabel">باقة: بدون نشر</div>
+                  <div class="phone-price-row">
+                    <span style="opacity:0.85;" data-i18n="mockExampleLabel">سعر مثال</span>
+                    <span class="phone-price-pill num">₪420</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- YouTube-Style Grid Cards -->
+            <div class="yt-side-cards">
+              <div class="yt-mini-card">
+                <div class="yt-thumb yt-thumb-1">
+                  <span data-i18n="mockCard1Tag">بدون نشر</span>
+                  <span class="num" style="font-size:.8em">سعر ثابت</span>
+                </div>
+                <div class="yt-meta-line">
+                  <span data-i18n="mockCard1Title">تسليم الفيديو جاهزًا</span>
+                  <span style="color:var(--mint);">✓</span>
+                </div>
+                <div class="yt-bar-skeleton"></div>
+              </div>
+
+              <div class="yt-mini-card">
+                <div class="yt-thumb yt-thumb-2">
+                  <span data-i18n="mockCard2Tag">مع نشر</span>
+                  <span class="num" style="font-size:.8em">سعر ثابت</span>
+                </div>
+                <div class="yt-meta-line">
+                  <span data-i18n="mockCard2Title">نشر على حساب المبدع</span>
+                  <span style="color:var(--mint);">✓</span>
+                </div>
+                <div class="yt-bar-skeleton"></div>
+              </div>
+
+              <div class="yt-mini-card" style="background:var(--purple-soft);border-color:rgba(89,56,214,0.2);">
+                <div class="yt-meta-line" style="color:var(--purple);">
+                  <span data-i18n="mockEscrow">دفع محمي</span>
+                  <span>✓</span>
+                </div>
+                <div style="font-size:0.72rem;color:var(--ink-muted);" data-i18n="mockEscrowSub">يُحوّل للمبدع بعد موافقتك</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Pain Section -->
+    <section id="pain">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="painEyebrow">المشكلة الحالية</span>
+        <h2 data-i18n="painTitle">لماذا شراء إعلان من مبدع يستغرق أسبوعًا؟</h2>
+
+        <div class="grid-2" style="margin-block-start:22px;">
+          <article class="card pain-card reveal">
+            <span class="pain-tag" data-i18n="pain1Tag">مشهد 1 • ضياع الوقت</span>
+            <h3 data-i18n="pain1Title">رسائل خاصة بلا سعر معروف</h3>
+            <p style="color:var(--ink-muted);" data-i18n="pain1Desc">
+              تراسل 10 حسابات على إنستغرام وتيك توك، تنتظر أيامًا للرد، وتكتشف أن الأسعار غير معلنة وتختلف حسب المزاج.
+            </p>
+            <div class="chat-bubble" data-i18n="pain1Quote">
+              "مرحبًا، شو تفاصيل المنتج؟ ابعتلي فكرة وبردلك بعد يومين بالسعر..."
+            </div>
+          </article>
+
+          <article class="card pain-card reveal">
+            <span class="pain-tag" data-i18n="pain2Tag">مشهد 2 • مخاطرة بدون ضمان</span>
+            <h3 data-i18n="pain2Title">مفاوضات متكررة بلا ضمان تسليم</h3>
+            <p style="color:var(--ink-muted);" data-i18n="pain2Desc">
+              تفاوض على التعديلات ومدة بقاء الفيديو، تحوّل الدفعة مسبقًا، ثم تتأخر النتيجة أو تصل بجودة لا تناسب إعلانك.
+            </p>
+            <div class="chat-bubble" data-i18n="pain2Quote">
+              "آسف انشغلت هالأسبوع، رح أبعتلك الفيديو بس أفضى..."
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) The Idea Section -->
+    <section id="idea">
+      <div class="container">
+        <div class="idea-box reveal">
+          <span class="beta-badge" style="margin-block-end:12px;" data-i18n="ideaEyebrow">فكرة تمام ريل</span>
+          <h2 data-i18n="ideaTitle">السعر مكتوب، والباقة واضحة، والدفع محمي</h2>
+          <p data-i18n="ideaDesc">
+            جمعنا المبدعين العرب في إسرائيل في مكان واحد بأسعار يحدّدها كل مبدع مسبقًا وباقتين ثابتتين لا لبس فيهما. تختار المبدع المناسب لمنتجك وتطلب خلال دقائق بدل أيام من المراسلات.
+          </p>
+          <div class="idea-pillars">
+            <span class="idea-pill" data-i18n="ideaPill1">بدون مفاوضات طويلة</span>
+            <span class="idea-pill" data-i18n="ideaPill2">تسليم خلال 7 أيام</span>
+            <span class="idea-pill" data-i18n="ideaPill3">حقوق استخدام واضحة</span>
+            <span class="idea-pill" data-i18n="ideaPill4">إعلانك، بطريقتك</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) How It Works (1-4 for Businesses) -->
+    <section id="how">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="howEyebrow">للشركات وأصحاب الأعمال</span>
+        <h2 data-i18n="howTitle">كيف يعمل تمام ريل في 4 خطوات؟</h2>
+
+        <div class="grid-4" style="margin-block-start:22px;">
+          <article class="card step-card reveal">
+            <div class="step-num">1</div>
+            <h3 data-i18n="step1Title">تصفّح المبدعين</h3>
+            <p style="color:var(--ink-muted);" data-i18n="step1Desc">
+              شاهد نماذج أعمال المبدعين، لهجتهم، ومجالاتهم مع عرض واضح لأسعارهم.
+            </p>
+          </article>
+
+          <article class="card step-card reveal">
+            <div class="step-num">2</div>
+            <h3 data-i18n="step2Title">اختر الباقة</h3>
+            <p style="color:var(--ink-muted);" data-i18n="step2Desc">
+              حدّد بين باقة "بدون نشر" لإعلاناتك الخاصة أو "مع نشر" للوصول لجمهور المبدع.
+            </p>
+          </article>
+
+          <article class="card step-card reveal">
+            <div class="step-num">3</div>
+            <h3 data-i18n="step3Title">أرسل وصف المنتج</h3>
+            <p style="color:var(--ink-muted);" data-i18n="step3Desc">
+              املأ نموذجًا سريعًا بنقاط البيع الأساسية وأرسل المنتج أو الرابط للمبدع.
+            </p>
+          </article>
+
+          <article class="card step-card reveal">
+            <div class="step-num">4</div>
+            <h3 data-i18n="step4Title">استلم وادفع بعد الموافقة</h3>
+            <p style="color:var(--ink-muted);" data-i18n="step4Desc">
+              استلم الفيديو خلال 7 أيام، اطلب تعديلاتك إن لزمت، ولا يُحوّل المبلغ للمبدع إلا بعد قبولك.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) Two Packages Comparison -->
+    <section id="packages">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="pkgEyebrow">الباقات والأسعار</span>
+        <h2 data-i18n="pkgTitle">باقتان واضحتان، والاختيار لك</h2>
+        <p class="lead" data-i18n="pkgSub">
+          كل مبدع يحدّد سعره الخاص لكل باقة. الأسعار المعروضة أدناه هي أمثلة توضيحية لنطاق الأسعار المتوقع.
+        </p>
+
+        <div class="grid-2" style="margin-block-start:24px;">
+          <!-- Package 1: Without Posting -->
+          <article class="card pkg-card reveal">
+            <div>
+              <div class="pkg-header">
+                <span class="pkg-badge neutral" data-i18n="pkg1Badge">محتوى لإعلاناتك وحساباتك</span>
+                <h3 style="font-size:1.45rem;" data-i18n="pkg1Title">باقة "بدون نشر"</h3>
+                <p style="color:var(--ink-muted);font-size:0.94rem;" data-i18n="pkg1Tagline">
+                  المبدع يصوّر ويسلّمك الفيديو جاهزًا، وأنت تنشره أينما تشاء.
+                </p>
+                <div class="pkg-price">
+                  <span data-i18n="pkg1PriceExample">مثال: من <span class="num">₪420</span></span>
+                  <small data-i18n="pkgPriceNote">* سعر توضيحي — السعر الفعلي يحدده كل مبدع</small>
+                </div>
+              </div>
+
+              <ul class="check-list" style="margin-block-start:18px;">
+                <li><span class="check-icon">✓</span><span data-i18n="pkg1Item1">تسليم الفيديو النهائي خلال 7 أيام عمل</span></li>
+                <li><span class="check-icon">✓</span><span data-i18n="pkg1Item2">يشمل تعديلين (2 Revisions) لضمان رضاك</span></li>
+                <li><span class="check-icon">✓</span><span data-i18n="pkg1Item3">حقوق استخدام عضوي لمدة 12 شهرًا على حسابات شركتك</span></li>
+                <li><span class="check-icon">✓</span><span data-i18n="pkg1Item4">ملف عمودي عالي الجودة جاهز للريلز والتيك توك</span></li>
+              </ul>
+            </div>
+
+            <a href="#join" class="btn btn-outline" data-role-select="business" data-i18n="pkg1Cta">احجز مكانك لطلب باقة بدون نشر</a>
+          </article>
+
+          <!-- Package 2: With Posting -->
+          <article class="card pkg-card featured reveal">
+            <div>
+              <div class="pkg-header">
+                <span class="pkg-badge" data-i18n="pkg2Badge">انتشار + محتوى جاهز</span>
+                <h3 style="font-size:1.45rem;" data-i18n="pkg2Title">باقة "مع نشر"</h3>
+                <p style="color:var(--ink-muted);font-size:0.94rem;" data-i18n="pkg2Tagline">
+                  تستلم نسخة الفيديو، ويُنشر أيضًا على حساب المبدع أمام متابعيه.
+                </p>
+                <div class="pkg-price">
+                  <span data-i18n="pkg2PriceExample">مثال: من <span class="num">₪690</span></span>
+                  <small data-i18n="pkgPriceNote">* سعر توضيحي — السعر الفعلي يحدده كل مبدع</small>
+                </div>
+              </div>
+
+              <ul class="check-list" style="margin-block-start:18px;">
+                <li><span class="check-icon">✓</span><span data-i18n="pkg2Item1">تسليم الفيديو النهائي خلال 7 أيام عمل</span></li>
+                <li><span class="check-icon">✓</span><span data-i18n="pkg2Item2">يشمل تعديلين (2 Revisions) قبل النشر</span></li>
+                <li><span class="check-icon">✓</span><span data-i18n="pkg2Item3">حقوق استخدام عضوي لمدة 12 شهرًا على حساباتك</span></li>
+                <li><span class="check-icon">✓</span><span data-i18n="pkg2Item4">بقاء الفيديو منشورًا على حساب المبدع للمدة المتفق عليها</span></li>
+              </ul>
+            </div>
+
+            <a href="#join" class="btn btn-primary" data-role-select="business" data-i18n="pkg2Cta">احجز مكانك لطلب باقة مع نشر</a>
+          </article>
+        </div>
+
+        <!-- Optional Add-ons -->
+        <div class="addons-box reveal">
+          <strong style="font-family:var(--font-heading);font-size:1.05rem;" data-i18n="addonsTitle">إضافات اختيارية عند الطلب:</strong>
+          <div class="addons-list">
+            <span class="addon-chip" data-i18n="addon1">+ حقوق إعلانات ممولة (Paid Ads Usage)</span>
+            <span class="addon-chip" data-i18n="addon2">+ خطافات افتتاحية إضافية (Extra Hooks)</span>
+            <span class="addon-chip" data-i18n="addon3">+ تسليم سريع خلال 72 ساعة</span>
+            <span class="addon-chip" data-i18n="addon4">+ تسليم اللقطات الخام (Raw Footage)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) For Creators Section -->
+    <section id="creators">
+      <div class="container">
+        <div class="creators-wrap reveal">
+          <span class="beta-badge" style="margin-block-end:12px;" data-i18n="creatorEyebrow">لصنّاع المحتوى والمبدعين</span>
+          <h2 data-i18n="creatorTitle">حوّل أسلوبك إلى دخل ثابت</h2>
+          <p class="lead" data-i18n="creatorSub">
+            ركّز على التصوير والإبداع، واترك لنا جلب أصحاب الأعمال الجادين وتنظيم الدفع والاتفاقات.
+          </p>
+
+          <div class="creator-perks">
+            <div class="creator-perk">
+              <strong data-i18n="cPerk1Title">تحدّد أسعارك بنفسك</strong>
+              <span data-i18n="cPerk1Desc">ضع سعرك لباقة "بدون نشر" وسعرك لباقة "مع نشر" بكل حرية.</span>
+            </div>
+            <div class="creator-perk">
+              <strong data-i18n="cPerk2Title">نحن نجلب الطلبات</strong>
+              <span data-i18n="cPerk2Desc">نوصلك بشركات تبحث عن محتوى عربي محلي دون مطاردة العملاء.</span>
+            </div>
+            <div class="creator-perk">
+              <strong data-i18n="cPerk3Title">عمولة 15% فقط</strong>
+              <span data-i18n="cPerk3Desc">تُخصم من أرباحك عند إتمام الطلب بنجاح وتسليمه فقط.</span>
+            </div>
+            <div class="creator-perk">
+              <strong data-i18n="cPerk4Title">بلا رسوم تسجيل</strong>
+              <span data-i18n="cPerk4Desc">إنشاء ملفك كمبدع مجاني بالكامل وبدون أي اشتراك شهري.</span>
+            </div>
+          </div>
+
+          <a href="#join" class="btn btn-lime" data-role-select="creator" data-i18n="creatorCta">سجّل كمبدع في قائمة الإطلاق</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) Why TamamReel -->
+    <section id="why">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="whyEyebrow">لماذا تمام ريل؟</span>
+        <h2 data-i18n="whyTitle">مصمّم خصيصًا للسوق العربي في البلاد</h2>
+
+        <div class="grid-4" style="margin-block-start:22px;">
+          <article class="card reveal">
+            <h3 data-i18n="why1Title">عربي بلهجتنا</h3>
+            <p style="color:var(--ink-muted);" data-i18n="why1Desc">
+              محتوى عفوي بلهجة قريبة من جمهورنا المحلي، بعيدًا عن الإعلانات المترجمة أو المصطنعة.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <h3 data-i18n="why2Title">أسعار ثابتة</h3>
+            <p style="color:var(--ink-muted);" data-i18n="why2Desc">
+              ترى السعر النهائي للباقة قبل أن تبدأ، دون مفاجآت أو مفاوضات تستنزف وقتك.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <h3 data-i18n="why3Title">توثيق المتابعين يدويًا</h3>
+            <p style="color:var(--ink-muted);" data-i18n="why3Desc">
+              نراجع حسابات المبدعين يدويًا للتحقق من مصداقية التفاعل وأعداد المتابعين الحقيقية.
+            </p>
+          </article>
+
+          <article class="card reveal">
+            <h3 data-i18n="why4Title">دفع محمي بالكامل</h3>
+            <p style="color:var(--ink-muted);" data-i18n="why4Desc">
+              مبلغ الطلب يبقى محفوظًا بأمان ولا يصل للمبدع إلا بعد استلام الفيديو وقبولك له.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9) This Is For You If / Not For You If -->
+    <section id="fit">
+      <div class="container">
+        <span class="section-eyebrow" data-i18n="fitEyebrow">صراحة تبني الثقة</span>
+        <h2 data-i18n="fitTitle">هل تمام ريل مناسب لك؟</h2>
+
+        <div class="grid-2" style="margin-block-start:22px;">
+          <article class="card fit-yes reveal">
+            <h3 style="color:#0B7A6A;" data-i18n="fitYesTitle">هذا لك إذا...</h3>
+            <ul class="check-list" style="margin-block-start:14px;">
+              <li><span class="check-icon">✓</span><span data-i18n="fitYes1">تملك متجرًا إلكترونيًا، عيادة، مطعمًا، تطبيقًا أو مصلحة محلية وتريد فيديوهات تقنع الجمهور العربي.</span></li>
+              <li><span class="check-icon">✓</span><span data-i18n="fitYes2">تحتاج فيديوهات UGC سريعة لإعلانات إنستغرام وتيك توك وفيسبوك بسعر واضح.</span></li>
+              <li><span class="check-icon">✓</span><span data-i18n="fitYes3">تفضّل التعامل المنظّم بجدول تسليم 7 أيام وضمان حقوق الاستخدام.</span></li>
+            </ul>
+          </article>
+
+          <article class="card fit-no reveal">
+            <h3 style="color:var(--ink-muted);" data-i18n="fitNoTitle">ليس لك إذا...</h3>
+            <ul class="check-list" style="margin-block-start:14px;">
+              <li><span class="check-icon" style="background:var(--border);color:var(--ink);">×</span><span data-i18n="fitNo1">تريد حملة مؤثرين ضخمة بمئات الآلاف من الشواقل مع مشاهير الصف الأول.</span></li>
+              <li><span class="check-icon" style="background:var(--border);color:var(--ink);">×</span><span data-i18n="fitNo2">تبحث عن إنتاج إعلان تلفزيوني بطاقم تصوير سينمائي ومعدات ثقيلة.</span></li>
+              <li><span class="check-icon" style="background:var(--border);color:var(--ink);">×</span><span data-i18n="fitNo3">تريد إعلانات بدون إرسال منتج أو بدون تزويد المبدع بمعلومات واضحة عن عرضك.</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10) FAQ (8 Objection-Handling Questions) -->
+    <section id="faq">
+      <div class="container">
+        <div style="text-align:center;margin-block-end:26px;">
+          <span class="section-eyebrow" data-i18n="faqEyebrow">أسئلة شائعة</span>
+          <h2 data-i18n="faqTitle">إجابات صريحة على أهم تساؤلاتك</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- Rendered & localized via JS for clean bilingual synchronization -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 11) Final Join / Waitlist CTA Section -->
+    <section id="join">
+      <div class="container">
+        <div class="card waitlist-card reveal">
+          <div style="text-align:center;">
+            <span class="beta-badge" data-i18n="joinBadge">قائمة الانتظار مفتوحة</span>
+            <h2 style="margin-block-start:10px;" data-i18n="joinTitle">احجز مكانك في تمام ريل</h2>
+            <p style="color:var(--ink-muted);" data-i18n="joinSub">
+              سجّل الآن كشركة أو كمبدع لنراسلك فور فتح باب الطلبات في الإطلاق التجريبي.
+            </p>
+          </div>
+
+          <form id="waitlistForm" class="form-grid" novalidate>
+            <div class="field">
+              <label data-i18n="formRoleLabel">أنا أسجّل بصفتي:</label>
+              <div class="radio-group" role="radiogroup" aria-label="نوع الحساب">
+                <div class="radio-option">
+                  <input type="radio" id="roleBusiness" name="role" value="business" checked />
+                  <label class="radio-label" for="roleBusiness" data-i18n="roleBusiness">أنا شركة / صاحب عمل</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="roleCreator" name="role" value="creator" />
+                  <label class="radio-label" for="roleCreator" data-i18n="roleCreator">أنا مبدع محتوى</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fullName" data-i18n="formNameLabel">الاسم الكامل</label>
+              <input type="text" id="fullName" name="fullName" class="input-control" required placeholder="مثال: سارة خطيب" data-i18n-placeholder="formNamePh" />
+            </div>
+
+            <div class="field">
+              <label for="contactInfo" data-i18n="formContactLabel">البريد الإلكتروني أو رقم الواتساب</label>
+              <input type="text" id="contactInfo" name="contactInfo" class="input-control" required placeholder="050-0000000 أو name@domain.com" data-i18n-placeholder="formContactPh" />
+            </div>
+
+            <div class="field">
+              <label for="niche" data-i18n="formNicheLabel">المجال (تجارة، مطاعم، تجميل، تقنية، أسلوب حياة...)</label>
+              <input type="text" id="niche" name="niche" class="input-control" required placeholder="اكتب مجالك باختصار" data-i18n-placeholder="formNichePh" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="inline-size:100%;margin-block-start:4px;" data-i18n="formSubmit">
+              انضم إلى قائمة الانتظار
+            </button>
+          </form>
+
+          <div id="formSuccess" class="form-success" role="alert" aria-live="polite">
+            <h3 style="color:#0B7A6A;" data-i18n="successTitle">شكرًا لانضمامك إلى تمام ريل!</h3>
+            <p style="font-size:0.94rem;color:var(--ink);" data-i18n="successDesc">
+              تم حفظ بياناتك بنجاح. سنتواصل معك قريبًا مع انطلاق الدفعة التجريبية الأولى.
+            </p>
+          </div>
+
+          <div style="text-align:center;">
+            <div class="wa-placeholder">
+              <span data-i18n="waLabel">تواصل سريع عبر واتساب:</span>
+              <span aria-disabled="true" title="قريبًا عند الإطلاق الرسمي" data-i18n="waLink">رابط واتساب (قريبًا)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12) Minimal Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:var(--font-logo);font-size:1.2rem;color:var(--ink);" data-i18n="brandName">تمام ريل</strong>
+        <span> — </span>
+        <span data-i18n="brandTagline">إعلانك، بطريقتك</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#policy-privacy" data-policy="privacy" data-i18n="footerPrivacy">سياسة الخصوصية</a>
+        <a href="#policy-terms" data-policy="terms" data-i18n="footerTerms">شروط الاستخدام</a>
+        <a href="#policy-refund" data-policy="refund" data-i18n="footerRefund">سياسة حماية الدفع</a>
+      </div>
+
+      <div>
+        <span class="num">© 2026</span> <span data-i18n="footerRights">TamamReel. جميع الحقوق محفوظة.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Placeholder Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody" style="color:var(--ink-muted);margin-block:12px 20px;font-size:0.95rem;"></p>
+      <button type="button" id="closeModal" class="btn btn-primary btn-sm" data-i18n="modalClose">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      ar: {
+        brandName: "تمام ريل",
+        brandTagline: "إعلانك، بطريقتك",
+        navIdea: "الفكرة",
+        navHow: "كيف يعمل",
+        navPackages: "الباقات",
+        navFaq: "أسئلة",
+        navCta: "انضم الآن",
+        betaBadge: "إطلاق تجريبي",
+        betaText: "مرحلة الإطلاق التجريبي: انضم الآن لتكون من أوائل المبدعين",
+        heroEyebrow: "سوق UGC للمبدعين العرب في إسرائيل",
+        heroTitleBefore: "فيديو إعلاني من مبدع عربي، ",
+        heroTitleHighlight: "بسعر واضح",
+        heroTitleAfter: " من أول نظرة",
+        heroSub: "اختر مبدعًا، اختر الباقة، واستلم الفيديو خلال 7 أيام",
+        heroCtaBusiness: "اطلب فيديو",
+        heroCtaCreator: "انضم كمبدع",
+        heroTrust1: "باقتان واضحتان: بدون نشر أو مع نشر",
+        heroTrust2: "دفع محمي حتى قبول الفيديو",
+        mockVerified: "موثّق",
+        mockDays: "7 أيام",
+        mockCreatorRole: "مراجعة منتج • لهجة محلية",
+        mockPkgLabel: "باقة: بدون نشر",
+        mockExampleLabel: "سعر مثال",
+        mockCard1Tag: "بدون نشر",
+        mockCard1Title: "تسليم الفيديو جاهزًا",
+        mockCard2Tag: "مع نشر",
+        mockCard2Title: "نشر على حساب المبدع",
+        mockEscrow: "دفع محمي",
+        mockEscrowSub: "يُحوّل للمبدع بعد موافقتك",
+        painEyebrow: "المشكلة الحالية",
+        painTitle: "لماذا شراء إعلان من مبدع يستغرق أسبوعًا؟",
+        pain1Tag: "مشهد 1 • ضياع الوقت",
+        pain1Title: "رسائل خاصة بلا سعر معروف",
+        pain1Desc: "تراسل 10 حسابات على إنستغرام وتيك توك، تنتظر أيامًا للرد، وتكتشف أن الأسعار غير معلنة وتختلف حسب المزاج.",
+        pain1Quote: "\"مرحبًا، شو تفاصيل المنتج؟ ابعتلي فكرة وبردلك بعد يومين بالسعر...\"",
+        pain2Tag: "مشهد 2 • مخاطرة بدون ضمان",
+        pain2Title: "مفاوضات متكررة بلا ضمان تسليم",
+        pain2Desc: "تفاوض على التعديلات ومدة بقاء الفيديو، تحوّل الدفعة مسبقًا، ثم تتأخر النتيجة أو تصل بجودة لا تناسب إعلانك.",
+        pain2Quote: "\"آسف انشغلت هالأسبوع، رح أبعتلك الفيديو بس أفضى...\"",
+        ideaEyebrow: "فكرة تمام ريل",
+        ideaTitle: "السعر مكتوب، والباقة واضحة، والدفع محمي",
+        ideaDesc: "جمعنا المبدعين العرب في إسرائيل في مكان واحد بأسعار يحدّدها كل مبدع مسبقًا وباقتين ثابتتين لا لبس فيهما. تختار المبدع المناسب لمنتجك وتطلب خلال دقائق بدل أيام من المراسلات.",
+        ideaPill1: "بدون مفاوضات طويلة",
+        ideaPill2: "تسليم خلال 7 أيام",
+        ideaPill3: "حقوق استخدام واضحة",
+        ideaPill4: "إعلانك، بطريقتك",
+        howEyebrow: "للشركات وأصحاب الأعمال",
+        howTitle: "كيف يعمل تمام ريل في 4 خطوات؟",
+        step1Title: "تصفّح المبدعين",
+        step1Desc: "شاهد نماذج أعمال المبدعين، لهجتهم، ومجالاتهم مع عرض واضح لأسعارهم.",
+        step2Title: "اختر الباقة",
+        step2Desc: "حدّد بين باقة \"بدون نشر\" لإعلاناتك الخاصة أو \"مع نشر\" للوصول لجمهور المبدع.",
+        step3Title: "أرسل وصف المنتج",
+        step3Desc: "املأ نموذجًا سريعًا بنقاط البيع الأساسية وأرسل المنتج أو الرابط للمبدع.",
+        step4Title: "استلم وادفع بعد الموافقة",
+        step4Desc: "استلم الفيديو خلال 7 أيام، اطلب تعديلاتك إن لزمت، ولا يُحوّل المبلغ للمبدع إلا بعد قبولك.",
+        pkgEyebrow: "الباقات والأسعار",
+        pkgTitle: "باقتان واضحتان، والاختيار لك",
+        pkgSub: "كل مبدع يحدّد سعره الخاص لكل باقة. الأسعار المعروضة أدناه هي أمثلة توضيحية لنطاق الأسعار المتوقع.",
+        pkg1Badge: "محتوى لإعلاناتك وحساباتك",
+        pkg1Title: "باقة \"بدون نشر\"",
+        pkg1Tagline: "المبدع يصوّر ويسلّمك الفيديو جاهزًا، وأنت تنشره أينما تشاء.",
+        pkg1PriceExample: "مثال: من <span class=\"num\">₪420</span>",
+        pkgPriceNote: "* سعر توضيحي — السعر الفعلي يحدده كل مبدع",
+        pkg1Item1: "تسليم الفيديو النهائي خلال 7 أيام عمل",
+        pkg1Item2: "يشمل تعديلين (2 Revisions) لضمان رضاك",
+        pkg1Item3: "حقوق استخدام عضوي لمدة 12 شهرًا على حسابات شركتك",
+        pkg1Item4: "ملف عمودي عالي الجودة جاهز للريلز والتيك توك",
+        pkg1Cta: "احجز مكانك لطلب باقة بدون نشر",
+        pkg2Badge: "انتشار + محتوى جاهز",
+        pkg2Title: "باقة \"مع نشر\"",
+        pkg2Tagline: "تستلم نسخة الفيديو، ويُنشر أيضًا على حساب المبدع أمام متابعيه.",
+        pkg2PriceExample: "مثال: من <span class=\"num\">₪690</span>",
+        pkg2Item1: "تسليم الفيديو النهائي خلال 7 أيام عمل",
+        pkg2Item2: "يشمل تعديلين (2 Revisions) قبل النشر",
+        pkg2Item3: "حقوق استخدام عضوي لمدة 12 شهرًا على حساباتك",
+        pkg2Item4: "بقاء الفيديو منشورًا على حساب المبدع للمدة المتفق عليها",
+        pkg2Cta: "احجز مكانك لطلب باقة مع نشر",
+        addonsTitle: "إضافات اختيارية عند الطلب:",
+        addon1: "+ حقوق إعلانات ممولة (Paid Ads Usage)",
+        addon2: "+ خطافات افتتاحية إضافية (Extra Hooks)",
+        addon3: "+ تسليم سريع خلال 72 ساعة",
+        addon4: "+ تسليم اللقطات الخام (Raw Footage)",
+        creatorEyebrow: "لصنّاع المحتوى والمبدعين",
+        creatorTitle: "حوّل أسلوبك إلى دخل ثابت",
+        creatorSub: "ركّز على التصوير والإبداع، واترك لنا جلب أصحاب الأعمال الجادين وتنظيم الدفع والاتفاقات.",
+        cPerk1Title: "تحدّد أسعارك بنفسك",
+        cPerk1Desc: "ضع سعرك لباقة \"بدون نشر\" وسعرك لباقة \"مع نشر\" بكل حرية.",
+        cPerk2Title: "نحن نجلب الطلبات",
+        cPerk2Desc: "نوصلك بشركات تبحث عن محتوى عربي محلي دون مطاردة العملاء.",
+        cPerk3Title: "عمولة 15% فقط",
+        cPerk3Desc: "تُخصم من أرباحك عند إتمام الطلب بنجاح وتسليمه فقط.",
+        cPerk4Title: "بلا رسوم تسجيل",
+        cPerk4Desc: "إنشاء ملفك كمبدع مجاني بالكامل وبدون أي اشتراك شهري.",
+        creatorCta: "سجّل كمبدع في قائمة الإطلاق",
+        whyEyebrow: "لماذا تمام ريل؟",
+        whyTitle: "مصمّم خصيصًا للسوق العربي في البلاد",
+        why1Title: "عربي بلهجتنا",
+        why1Desc: "محتوى عفوي بلهجة قريبة من جمهورنا المحلي، بعيدًا عن الإعلانات المترجمة أو المصطنعة.",
+        why2Title: "أسعار ثابتة",
+        why2Desc: "ترى السعر النهائي للباقة قبل أن تبدأ، دون مفاجآت أو مفاوضات تستنزف وقتك.",
+        why3Title: "توثيق المتابعين يدويًا",
+        why3Desc: "نراجع حسابات المبدعين يدويًا للتحقق من مصداقية التفاعل وأعداد المتابعين الحقيقية.",
+        why4Title: "دفع محمي بالكامل",
+        why4Desc: "مبلغ الطلب يبقى محفوظًا بأمان ولا يصل للمبدع إلا بعد استلام الفيديو وقبولك له.",
+        fitEyebrow: "صراحة تبني الثقة",
+        fitTitle: "هل تمام ريل مناسب لك؟",
+        fitYesTitle: "هذا لك إذا...",
+        fitYes1: "تملك متجرًا إلكترونيًا، عيادة، مطعمًا، تطبيقًا أو مصلحة محلية وتريد فيديوهات تقنع الجمهور العربي.",
+        fitYes2: "تحتاج فيديوهات UGC سريعة لإعلانات إنستغرام وتيك توك وفيسبوك بسعر واضح.",
+        fitYes3: "تفضّل التعامل المنظّم بجدول تسليم 7 أيام وضمان حقوق الاستخدام.",
+        fitNoTitle: "ليس لك إذا...",
+        fitNo1: "تريد حملة مؤثرين ضخمة بمئات الآلاف من الشواقل مع مشاهير الصف الأول.",
+        fitNo2: "تبحث عن إنتاج إعلان تلفزيوني بطاقم تصوير سينمائي ومعدات ثقيلة.",
+        fitNo3: "تريد إعلانات بدون إرسال منتج أو بدون تزويد المبدع بمعلومات واضحة عن عرضك.",
+        faqEyebrow: "أسئلة شائعة",
+        faqTitle: "إجابات صريحة على أهم تساؤلاتك",
+        faqs: [
+          {
+            q: "هل الدفع آمن؟",
+            a: "نعم. يُحجز مبلغ الطلب بنظام حماية الدفع (Escrow) ولا يُحوّل إلى المبدع إلا بعد تسليم الفيديو وموافقتك عليه."
+          },
+          {
+            q: "ماذا لو لم يعجبني الفيديو؟",
+            a: "كل طلب يشمل تعديلين ضمن الباقة لمطابقة وصف المنتج المتفق عليه. وفي حال عدم التزام المبدع بالوصف الأساسي، يحق لك استرداد المبلغ وفق سياسة الحماية."
+          },
+          {
+            q: "هل أحتاج لتسجيل حساب طويل؟",
+            a: "لا. في المرحلة الحالية يمكنك الانضمام لقائمة الانتظار خلال 20 ثانية فقط، وعند الطلب نطلب منك فقط تفاصيل المنتج الأساسية."
+          },
+          {
+            q: "ما الفرق بين \"مع نشر\" و\"بدون نشر\"؟",
+            a: "في باقة \"بدون نشر\" يصوّر المبدع الفيديو ويرسله لك لتستخدمه في حساباتك وإعلاناتك. في باقة \"مع نشر\" تحصل على الفيديو وبالاضافة لذلك ينشره المبدع على حسابه الشخصي للمدة المتفق عليها."
+          },
+          {
+            q: "هل يمكنني استخدام الفيديو في إعلاناتي المدفوعة؟",
+            a: "الباقتان تشملان النشر العضوي على حسابات شركتك لمدة 12 شهرًا. وإذا أردت تشغيل الفيديو كإعلان ممول (Ads) على ميتا أو تيك توك، يمكنك إضافة \"حقوق الإعلانات الممولة\" بسهولة عند الطلب."
+          },
+          {
+            q: "كم تكلفة الانضمام للمبدعين؟",
+            a: "الانضمام مجاني بالكامل بدون أي رسوم تسجيل أو اشتراكات. تأخذ المنصة عمولة 15% فقط من قيمة الطلبات التي تُنجزها وتستلم أرباحها."
+          },
+          {
+            q: "كم يستغرق استلام الفيديو؟",
+            a: "المدة القياسية للتسليم هي 7 أيام عمل من لحظة استلام المبدع للمنتج أو تأكيد تفاصيل الطلب، مع إمكانية طلب تسليم سريع خلال 72 ساعة كإضافة اختيارية."
+          },
+          {
+            q: "هل المنصة جاهزة للعمل الآن؟",
+            a: "بكل صراحة: المنصة حاليًا في مرحلة الإطلاق التجريبي (Beta) ونعمل على ضم أول 50 مبدعًا موثّقًا. قائمة الانتظار مفتوحة الآن وسنمنح المسجلين الأوائل أولوية الطلب والتسعير."
+          }
+        ],
+        joinBadge: "قائمة الانتظار مفتوحة",
+        joinTitle: "احجز مكانك في تمام ريل",
+        joinSub: "سجّل الآن كشركة أو كمبدع لنراسلك فور فتح باب الطلبات في الإطلاق التجريبي.",
+        formRoleLabel: "أنا أسجّل بصفتي:",
+        roleBusiness: "أنا شركة / صاحب عمل",
+        roleCreator: "أنا مبدع محتوى",
+        formNameLabel: "الاسم الكامل",
+        formNamePh: "مثال: سارة خطيب",
+        formContactLabel: "البريد الإلكتروني أو رقم الواتساب",
+        formContactPh: "050-0000000 أو name@domain.com",
+        formNicheLabel: "المجال (تجارة، مطاعم، تجميل، تقنية، أسلوب حياة...)",
+        formNichePh: "اكتب مجالك باختصار",
+        formSubmit: "انضم إلى قائمة الانتظار",
+        successTitle: "شكرًا لانضمامك إلى تمام ريل!",
+        successDesc: "تم حفظ بياناتك بنجاح. سنتواصل معك قريبًا مع انطلاق الدفعة التجريبية الأولى.",
+        waLabel: "تواصل سريع عبر واتساب:",
+        waLink: "رابط واتساب (قريبًا)",
+        footerPrivacy: "سياسة الخصوصية",
+        footerTerms: "شروط الاستخدام",
+        footerRefund: "سياسة حماية الدفع",
+        footerRights: "TamamReel. جميع الحقوق محفوظة.",
+        modalClose: "إغلاق",
+        policies: {
+          privacy: {
+            title: "سياسة الخصوصية (نسخة تجريبية)",
+            body: "نستخدم بياناتك المسجلة في قائمة الانتظار (الاسم، وسيلة التواصل، والمجال) فقط للتواصل معك بخصوص إطلاق منصة تمام ريل. لا نبيع بياناتك لأي طرف ثالث."
+          },
+          terms: {
+            title: "شروط الاستخدام (نسخة تجريبية)",
+            body: "تخضع الطلبات المستقبلية على منصة تمام ريل لتحديد المبدع لأسعاره، تسليم الفيديو خلال 7 أيام، شمول تعديلين، وحقوق الاستخدام المتفق عليها في كل باقة."
+          },
+          refund: {
+            title: "سياسة حماية الدفع (نسخة تجريبية)",
+            body: "تُحفظ مدفوعات الشركات بأمان حتى تسليم الفيديو المطابق لوصف المنتج وموافقة الشركة عليه، ويحق للعميل طلب التعديلات المشمولة قبل تحرير المبلغ للمبدع."
+          }
+        }
+      },
+      he: {
+        brandName: "תמאם ריל",
+        brandTagline: "הפרסומת שלך, בדרך שלך",
+        navIdea: "הרעיון",
+        navHow: "איך זה עובד",
+        navPackages: "חבילות",
+        navFaq: "שאלות",
+        navCta: "הצטרפו עכשיו",
+        betaBadge: "השקת בטא",
+        betaText: "שלב השקת הרצה: הצטרפו עכשיו והיו בין היוצרים הראשונים",
+        heroEyebrow: "זירת UGC ליוצרים ערבים בישראל",
+        heroTitleBefore: "סרטון פרסומת מיוצר ערבי, ",
+        heroTitleHighlight: "במחיר ברור",
+        heroTitleAfter: " ממבט ראשון",
+        heroSub: "בחרו יוצר, בחרו חבילה, וקבלו את הסרטון תוך 7 ימים",
+        heroCtaBusiness: "הזמינו סרטון",
+        heroCtaCreator: "הצטרפו כיוצרים",
+        heroTrust1: "שתי חבילות ברורות: ללא פרסום או עם פרסום",
+        heroTrust2: "תשלום מוגן עד לאישור הסרטון",
+        mockVerified: "מאומת",
+        mockDays: "7 ימים",
+        mockCreatorRole: "סקירת מוצר • שפה טבעית",
+        mockPkgLabel: "חבילה: ללא פרסום",
+        mockExampleLabel: "מחיר לדוגמה",
+        mockCard1Tag: "ללא פרסום",
+        mockCard1Title: "מסירת הסרטון מוכן",
+        mockCard2Tag: "עם פרסום",
+        mockCard2Title: "פרסום בחשבון היוצר",
+        mockEscrow: "תשלום מוגן",
+        mockEscrowSub: "מועבר ליוצר רק לאחר אישורכם",
+        painEyebrow: "הבעיה היום",
+        painTitle: "למה קניית פרסומת מיוצר לוקחת שבוע שלם?",
+        pain1Tag: "תרחיש 1 • בזבוז זמן",
+        pain1Title: "הודעות פרטיות בלי מחיר ידוע",
+        pain1Desc: "שולחים הודעות ל-10 חשבונות באינסטגרם ובטיקטוק, מחכים ימים לתשובה, ומגלים שאין מחירון ברור.",
+        pain1Quote: "\"היי, מה פרטי המוצר? תשלח רעיון ואחזור אליך עוד יומיים עם מחיר...\"",
+        pain2Tag: "תרחיש 2 • סיכון ללא התחייבות",
+        pain2Title: "משא ומתן חוזר ללא הבטחת אספקה",
+        pain2Desc: "מתמקחים על תיקונים ומשך הפרסום, מעבירים מקדמה, והתוצאה מתעכבת או לא מתאימה למודעה.",
+        pain2Quote: "\"סליחה הייתי עמוס השבוע, אשלח לך את הסרטון כשאתפנה...\"",
+        ideaEyebrow: "הרעיון של תמאם ריל",
+        ideaTitle: "המחיר כתוב, החבילה ברורה, והתשלום מוגן",
+        ideaDesc: "ריכזנו יוצרי תוכן ערבים בישראל במקום אחד עם מחירים שכל יוצר קובע מראש ושתי חבילות קבועות. בוחרים יוצר ומזמינים תוך דקות במקום ימים של התכתבויות.",
+        ideaPill1: "בלי מיקוח מתיש",
+        ideaPill2: "אספקה תוך 7 ימים",
+        ideaPill3: "זכויות שימוש ברורות",
+        ideaPill4: "הפרסומת שלך, בדרך שלך",
+        howEyebrow: "לעסקים ולחברות",
+        howTitle: "איך תמאם ריל עובד ב-4 שלבים?",
+        step1Title: "גולשים ובוחרים יוצר",
+        step1Desc: "צופים בדוגמאות עבודה, סגנון דיבור ותחומי התמחות עם מחירים שקופים.",
+        step2Title: "בוחרים חבילה",
+        step2Desc: "בוחרים בין \"ללא פרסום\" למודעות שלכם לבין \"עם פרסום\" לחשיפה לקהל היוצר.",
+        step3Title: "שולחים בריף מוצר",
+        step3Desc: "ממלאים טופס קצר עם נקודות המכירה ושולחים את המוצר או הקישור ליוצר.",
+        step4Title: "מקבלים ומאשרים תשלום",
+        step4Desc: "מקבלים את הסרטון תוך 7 ימים, מבקשים תיקונים במידת הצורך, והתשלום משוחרר רק לאחר אישורכם.",
+        pkgEyebrow: "חבילות ומחירים",
+        pkgTitle: "שתי חבילות ברורות, הבחירה שלכם",
+        pkgSub: "כל יוצר קובע את המחיר שלו לכל חבילה. המחירים המוצגים להלן הם דוגמאות להמחשת טווח המחירים.",
+        pkg1Badge: "תוכן למודעות ולעמודים שלכם",
+        pkg1Title: "חבילת \"ללא פרסום\"",
+        pkg1Tagline: "היוצר מצלם ומוסר לכם את הסרטון מוכן, ואתם מפרסמים איפה שתרצו.",
+        pkg1PriceExample: "לדוגמה: החל מ-<span class=\"num\">₪420</span>",
+        pkgPriceNote: "* מחיר להמחשה — המחיר בפועל נקבע על ידי כל יוצר",
+        pkg1Item1: "אספקת הסרטון הסופי תוך 7 ימי עסקים",
+        pkg1Item2: "כולל 2 סבבי תיקונים לשביעות רצונכם",
+        pkg1Item3: "זכויות שימוש אורגני ל-12 חודשים בעמודי העסק",
+        pkg1Item4: "קובץ אנכי באיכות גבוהה מוכן לרילס ולטיקטוק",
+        pkg1Cta: "שמרו מקום להזמנת חבילה ללא פרסום",
+        pkg2Badge: "חשיפה + תוכן מוכן",
+        pkg2Title: "חבילת \"עם פרסום\"",
+        pkg2Tagline: "מקבלים את קובץ הסרטון, והוא מתפרסם גם בחשבון של היוצר.",
+        pkg2PriceExample: "לדוגמה: החל מ-<span class=\"num\">₪690</span>",
+        pkg2Item1: "אספקת הסרטון הסופי תוך 7 ימי עסקים",
+        pkg2Item2: "כולל 2 סבבי תיקונים לפני הפרסום",
+        pkg2Item3: "זכויות שימוש אורגני ל-12 חודשים בעמודים שלכם",
+        pkg2Item4: "הסרטון נשאר מפורסם בחשבון היוצר לתקופה המוסכמת",
+        pkg2Cta: "שמרו מקום להזמנת חבילה עם פרסום",
+        addonsTitle: "תוספות אופציונליות בהזמנה:",
+        addon1: "+ זכויות למודעות ממומנות (Paid Ads)",
+        addon2: "+ פתיחים נוספים לסרטון (Extra Hooks)",
+        addon3: "+ אספקה מהירה תוך 72 שעות",
+        addon4: "+ קבלת חומרי גלם (Raw Footage)",
+        creatorEyebrow: "ליוצרי תוכן",
+        creatorTitle: "הפכו את הסגנון שלכם להכנסה קבועה",
+        creatorSub: "התמקדו בצילום וביצירה, והשאירו לנו את הבאת העסקים הרציניים וניהול התשלומים.",
+        cPerk1Title: "אתם קובעים את המחיר",
+        cPerk1Desc: "הגדירו בחופשיות מחיר לחבילת \"ללא פרסום\" ומחיר לחבילת \"עם פרסום\".",
+        cPerk2Title: "אנחנו מביאים הזמנות",
+        cPerk2Desc: "מחברים אתכם לעסקים שמחפשים תוכן ערבי אותנטי בלי לרדוף אחרי לקוחות.",
+        cPerk3Title: "עמלה של 15% בלבד",
+        cPerk3Desc: "נגבית מהרווחים שלכם רק לאחר השלמת הזמנה ומסירתה בהצלחה.",
+        cPerk4Title: "ללא דמי הרשמה",
+        cPerk4Desc: "פתיחת פרופיל יוצר היא בחינם לחלוטין וללא מנוי חודשי.",
+        creatorCta: "הירשמו כיוצרים לרשימת ההשקה",
+        whyEyebrow: "למה תמאם ריל?",
+        whyTitle: "בנוי במיוחד לשוק הערבי בישראל",
+        why1Title: "ערבית בשפה שלנו",
+        why1Desc: "תוכן טבעי ואותנטי שמדבר בגובה העיניים לקהל המקומי, בלי תרגומים מאולצים.",
+        why2Title: "מחירים קבועים",
+        why2Desc: "רואים את המחיר הסופי מראש, בלי הפתעות ובלי התמקחות שגוזלת זמן.",
+        why3Title: "אימות עוקבים ידני",
+        why3Desc: "אנו בודקים ידנית כל חשבון יוצר כדי לוודא אמינות מעורבות ומספרי עוקבים אמיתיים.",
+        why4Title: "תשלום מוגן לחלוטין",
+        why4Desc: "התשלום נשמר בבטחה ומועבר ליוצר רק לאחר קבלת הסרטון ואישורכם.",
+        fitEyebrow: "שקיפות שבונה אמון",
+        fitTitle: "האם תמאם ריל מתאים לכם?",
+        fitYesTitle: "זה בשבילכם אם...",
+        fitYes1: "יש לכם חנות אונליין, מרפאה, מסעדה, אפליקציה או עסק מקומי ואתם רוצים סרטונים שמוכרים לקהל הערבי.",
+        fitYes2: "אתם צריכים סרטוני UGC מהירים למודעות אינסטגרם, טיקטוק ופייסבוק במחיר ברור.",
+        fitYes3: "אתם מעדיפים עבודה מסודרת עם אספקה תוך 7 ימים וזכויות שימוש מוגדרות.",
+        fitNoTitle: "לא בשבילכם אם...",
+        fitNo1: "אתם מחפשים קמפיין משפיענים במאות אלפי שקלים עם סלבריטאים מהשורה הראשונה.",
+        fitNo2: "אתם מחפשים הפקת פרסומת טלוויזיה עם צוות צילום קולנועי וציוד כבד.",
+        fitNo3: "אתם רוצים סרטון בלי לשלוח מוצר או בלי לספק ליוצר פרטים ברורים על ההצעה.",
+        faqEyebrow: "שאלות נפוצות",
+        faqTitle: "תשובות כנות לשאלות החשובות ביותר",
+        faqs: [
+          {
+            q: "האם התשלום בטוח?",
+            a: "כן. סכום ההזמנה נשמר במנגנון הגנת תשלום (Escrow) ומועבר ליוצר רק לאחר מסירת הסרטון ואישורכם."
+          },
+          {
+            q: "מה קורה אם לא אהבתי את הסרטון?",
+            a: "כל הזמנה כוללת 2 סבבי תיקונים להתאמה לבריף שסוכם. אם היוצר לא עמד בהנחיות הבסיסיות, עומדת לכם זכות להחזר בהתאם למדיניות ההגנה."
+          },
+          {
+            q: "האם צריך לעבור תהליך הרשמה ארוך?",
+            a: "לא. בשלב זה מצטרפים לרשימת ההמתנה תוך 20 שניות, ובעת הזמנה ממלאים רק את פרטי המוצר החיוניים."
+          },
+          {
+            q: "מה ההבדל בין \"עם פרסום\" ל\"ללא פרסום\"?",
+            a: "בחבילת \"ללא פרסום\" היוצר מצלם ושולח לכם את הסרטון לשימוש בעמודים ובמודעות שלכם. בחבילת \"עם פרסום\" אתם מקבלים את הקובץ ובנוסף היוצר מפרסם אותו בחשבונו לתקופה המוסכמת."
+          },
+          {
+            q: "האם מותר להשתמש בסרטון במודעות ממומנות?",
+            a: "שתי החבילות כוללות שימוש אורגני בעמודי העסק למשך 12 חודשים. אם תרצו להריץ את הסרטון כמודעה ממומנת (Ads) במטא או בטיקטוק, תוכלו להוסיף \"זכויות למודעות ממומנות\" בהזמנה."
+          },
+          {
+            q: "כמה עולה להצטרף כיוצר?",
+            a: "ההצטרפות חינמית לחלוטין ללא דמי רישום או מנוי. הפלטפורמה גובה עמלה של 15% בלבד מתוך הזמנות שהושלמו בהצלחה."
+          },
+          {
+            q: "תוך כמה זמן מקבלים את הסרטון?",
+            a: "זמן האספקה הסטנדרטי הוא 7 ימי עסקים מרגע שהיוצר מקבל את המוצר או מאשר את הבריף, עם אפשרות לאספקה מהירה תוך 72 שעות כתוספת."
+          },
+          {
+            q: "האם הפלטפורמה כבר פעילה?",
+            a: "בכנות מלאה: הפלטפורמה נמצאת כעת בשלב השקת הרצה (Beta) ואנו מגייסים את 50 היוצרים המאומתים הראשונים. רשימת ההמתנה פתוחה כעת ונעניק לנרשמים הראשונים עדיפות בהזמנות."
+          }
+        ],
+        joinBadge: "רשימת ההמתנה פתוחה",
+        joinTitle: "שמרו לעצמכם מקום בתמאם ריל",
+        joinSub: "הירשמו כעת כעסק או כיוצר ונעדכן אתכם מיד עם פתיחת ההזמנות בהשקת הבטא.",
+        formRoleLabel: "אני נרשם/ת בתור:",
+        roleBusiness: "עסק / בעל/ת חברה",
+        roleCreator: "יוצר/ת תוכן",
+        formNameLabel: "שם מלא",
+        formNamePh: "לדוגמה: שרה ח'טיב",
+        formContactLabel: "אימייל או מספר וואטסאפ",
+        formContactPh: "050-0000000 או name@domain.com",
+        formNicheLabel: "תחום פעילות (מסחר, מסעדנות, ביוטי, טק, לייף סטייל...)",
+        formNichePh: "כתבו בקצרה את התחום שלכם",
+        formSubmit: "הצטרפו לרשימת ההמתנה",
+        successTitle: "תודה שהצטרפתם לתמאם ריל!",
+        successDesc: "הפרטים שלכם נשמרו בהצלחה. ניצור איתכם קשר בקרוב עם פתיחת מחזור הבטא הראשון.",
+        waLabel: "קשר מהיר בוואטסאפ:",
+        waLink: "קישור וואטסאפ (בקרוב)",
+        footerPrivacy: "מדיניות פרטיות",
+        footerTerms: "תנאי שימוש",
+        footerRefund: "מדיניות הגנת תשלום",
+        footerRights: "TamamReel. כל הזכויות שמורות.",
+        modalClose: "סגירה",
+        policies: {
+          privacy: {
+            title: "מדיניות פרטיות (גרסת בטא)",
+            body: "אנו משתמשים בפרטים שהזנתם ברשימת ההמתנה (שם, פרטי התקשרות ותחום) אך ורק כדי ליצור איתכם קשר בנוגע להשקת פלטפורמת תמאם ריל. איננו מוכרים מידע לצד שלישי."
+          },
+          terms: {
+            title: "תנאי שימוש (גרסת בטא)",
+            body: "הזמנות עתידיות בתמאם ריל כפופות למחירון שנקבע על ידי היוצר, אספקה תוך 7 ימים, שני סבבי תיקונים וזכויות השימוש המוגדרות בכל חבילה."
+          },
+          refund: {
+            title: "מדיניות הגנת תשלום (גרסת בטא)",
+            body: "תשלומי עסקים נשמרים בבטחה עד למסירת סרטון התואם את בריף המוצר ואישור העסק, עם זכות לתיקונים הכלולים בחבילה לפני שחרור התשלום ליוצר."
+          }
+        }
+      }
+    };
+
+    let currentLang = "ar";
+
+    function renderFaqs(lang) {
+      const container = document.getElementById("faqList");
+      const items = translations[lang].faqs;
+      container.innerHTML = items.map((item, idx) => `
+        <div class="faq-item" data-open="${idx === 0 ? "true" : "false"}">
+          <button type="button" class="faq-btn" aria-expanded="${idx === 0 ? "true" : "false"}" aria-controls="faq-panel-${idx}">
+            <span>${item.q}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-panel" id="faq-panel-${idx}" role="region">
+            <p>${item.a}</p>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".faq-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const parent = btn.closest(".faq-item");
+          const isOpen = parent.getAttribute("data-open") === "true";
+          parent.setAttribute("data-open", String(!isOpen));
+          btn.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.setAttribute("lang", lang);
+      html.setAttribute("dir", "rtl");
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) {
+          el.setAttribute("placeholder", dict[key]);
+        }
+      });
+
+      const toggleBtn = document.getElementById("langToggle");
+      toggleBtn.textContent = lang === "ar" ? "עברית" : "العربية";
+      renderFaqs(lang);
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "ar" ? "he" : "ar");
+    });
+
+    // Pre-select Business or Creator radio when clicking specific CTAs
+    document.querySelectorAll("[data-role-select]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const role = link.getAttribute("data-role-select");
+        const radio = document.querySelector(`input[name="role"][value="${role}"]`);
+        if (radio) radio.checked = true;
+      });
+    });
+
+    /**
+     * Placeholder function for future backend/API integration (e.g., Supabase, Firebase, Webhook).
+     * @param {Object} payload - Waitlist submission data { role, fullName, contactInfo, niche, lang, createdAt }
+     * @returns {Promise<void>}
+     */
+    async function submitToBackend(payload) {
+      // TODO: Connect endpoint here later, e.g.:
+      // await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      void payload;
+    }
+
+    // Waitlist Form Handling with localStorage persistence
+    const waitlistForm = document.getElementById("waitlistForm");
+    const formSuccess = document.getElementById("formSuccess");
+
+    waitlistForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!waitlistForm.checkValidity()) {
+        waitlistForm.reportValidity();
+        return;
+      }
+
+      const payload = {
+        role: waitlistForm.role.value,
+        fullName: waitlistForm.fullName.value.trim(),
+        contactInfo: waitlistForm.contactInfo.value.trim(),
+        niche: waitlistForm.niche.value.trim(),
+        lang: currentLang,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const existing = JSON.parse(localStorage.getItem("tamamreel_waitlist") || "[]");
+        existing.push(payload);
+        localStorage.setItem("tamamreel_waitlist", JSON.stringify(existing));
+      } catch (err) {
+        // Fallback if storage is restricted
+      }
+
+      await submitToBackend(payload);
+      waitlistForm.reset();
+      formSuccess.classList.add("visible");
+    });
+
+    // Policy Modal Handling
+    const policyModal = document.getElementById("policyModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll("[data-policy]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const key = link.getAttribute("data-policy");
+        const policy = translations[currentLang].policies[key];
+        if (!policy) return;
+        modalTitle.textContent = policy.title;
+        modalBody.textContent = policy.body;
+        policyModal.classList.add("open");
+        closeModal.focus();
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      policyModal.classList.remove("open");
+    });
+
+    policyModal.addEventListener("click", (e) => {
+      if (e.target === policyModal) {
+        policyModal.classList.remove("open");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && policyModal.classList.contains("open")) {
+        policyModal.classList.remove("open");
+      }
+    });
+
+    // Scroll Reveal via IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Initialize default language
+    applyLanguage("ar");
+  </script>
+</body>
+</html>
