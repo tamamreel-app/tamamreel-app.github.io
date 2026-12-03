@@ -1207,6 +1207,7 @@
           <div class="hero-cta-group">
             <a href="#join" class="btn btn-primary" data-role-select="business" data-i18n="heroCtaBusiness">اطلب فيديو</a>
             <a href="#join" class="btn btn-outline" data-role-select="creator" data-i18n="heroCtaCreator">انضم كمبدع</a>
+            <a href="https://tamamreel-app.github.io/" class="btn btn-outline" target="_blank" rel="noopener">جرّب النسخة التجريبية</a>
           </div>
 
           <div class="hero-trust-notes">
@@ -2122,9 +2123,14 @@
      * @returns {Promise<void>}
      */
     async function submitToBackend(payload) {
-      // TODO: Connect endpoint here later, e.g.:
-      // await fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      void payload;
+      const fd = new FormData();
+      fd.append("entry.1093947657", payload.role);
+      fd.append("entry.2102440371", payload.fullName);
+      fd.append("entry.1615024930", payload.contactInfo);
+      fd.append("entry.1048438101", payload.niche);
+      try {
+        await fetch("https://docs.google.com/forms/d/e/1FAIpQLSdbwcDfKHpXKVJ6lGB5mOOIpfFDifsULMpSKfDsZ1eiR99XkQ/formResponse", { method: "POST", mode: "no-cors", body: fd });
+      } catch (err) {}
     }
 
     // Waitlist Form Handling with localStorage persistence
