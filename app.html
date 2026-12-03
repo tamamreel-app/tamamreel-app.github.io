@@ -1320,7 +1320,7 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label">تفاصيل الإعلان والرسالة المطلوبة (Brief)</label>
+              <label class="form-label">تفاصيل الإعلان والرسالة المطلوبة</label>
               <textarea id="order-brief" class="form-control" required placeholder="اشرح فكرة الفيديو، النقاط الرئيسية التي يجب ذكرها، وأسلوب التصوير المفضل..."></textarea>
             </div>
 
@@ -1510,7 +1510,7 @@
             <span>الباقة: ${esc(PACKAGE_LABELS[order.package] || order.package)}</span>
             <span>تاريخ الطلب: ${esc(formatDate(order.created_at))}</span>
           </div>
-          <div class="form-label">تفاصيل الطلب (Brief):</div>
+          <div class="form-label">تفاصيل الطلب:</div>
           <div class="timeline-note" style="white-space: pre-wrap;">${esc(order.brief)}</div>
         </div>
 
@@ -1852,7 +1852,7 @@
           <div class="order-sub" style="margin-bottom: 12px;">
             <span>الباقة: <strong>${esc(PACKAGE_LABELS[order.package] || order.package)}</strong></span>
           </div>
-          <div class="form-label">تعليمات الإعلان المطلوبة (Brief):</div>
+          <div class="form-label">تعليمات الإعلان المطلوبة:</div>
           <div class="timeline-note" style="white-space: pre-wrap;">${esc(order.brief)}</div>
         </div>
 
@@ -2196,7 +2196,7 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">${esc(order.product)}</h2>
-            <p class="section-sub">رقم الطلب: <span dir="ltr">${esc(order.id)}</span></p>
+            <p class="section-sub">رقم الطلب: <span dir="ltr">${esc(order.id.slice(0,8))}</span></p>
           </div>
           <button class="btn btn-outline btn-sm" onclick="navigate('admin')">← لوحة الإدارة</button>
         </div>
@@ -2211,7 +2211,7 @@
             <span>صانع المحتوى: <strong>${esc(pMap[order.creator_id] || '—')}</strong></span>
             <span>الباقة: ${esc(PACKAGE_LABELS[order.package] || order.package)}</span>
           </div>
-          <div class="form-label">تفاصيل الطلب (Brief):</div>
+          <div class="form-label">تفاصيل الطلب:</div>
           <div class="timeline-note" style="white-space: pre-wrap;">${esc(order.brief)}</div>
 
           ${actionBtns ? `<div class="flex-actions" style="margin-top: 16px;">${actionBtns}</div>` : ''}
