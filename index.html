@@ -1,0 +1,2745 @@
+HTML
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تمام ريل (TamamReel) — سوق مبدعي UGC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Changa:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&family=Rubik:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --purple: #5938D6;
+      --purple-dark: #4528B0;
+      --purple-light: #ECE7FF;
+      --purple-badge-text: #4829B8;
+      --ink: #171629;
+      --ink-muted: #55526B;
+      --lime: #C7F36B;
+      --lime-ink: #171629;
+      --bg: #F8F6F2;
+      --card: #FFFFFF;
+      --border: #ECE5D8;
+      --mint: #12B8A0;
+      --mint-bg: #E6FAF6;
+      --verified: #1D4ED8;
+      --verified-bg: #EFF6FF;
+      --danger: #C81E3A;
+      --danger-bg: #FFF1F3;
+      --warn: #B45309;
+      --warn-bg: #FEF3C7;
+      --radius-card: 20px;
+      --radius-sm: 12px;
+      --shadow-soft: 0 8px 24px -8px rgba(23, 22, 41, 0.08);
+      --shadow-sticky: 0 -6px 24px rgba(23, 22, 41, 0.09);
+      --font-body: "IBM Plex Sans Arabic", sans-serif;
+      --font-heading: "Changa", sans-serif;
+      --font-num: "Rubik", sans-serif;
+      --font-logo: "Lalezar", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100dvh;
+      padding-block-end: 88px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+      unicode-bidi: isolate;
+    }
+
+    .heading-font {
+      font-family: var(--font-heading);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 40;
+      background-color: rgba(248, 246, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding-inline: 16px;
+      padding-block: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-logo);
+      font-size: 1.7rem;
+      line-height: 1;
+      letter-spacing: 0.2px;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      background-color: var(--purple-light);
+      color: var(--purple-badge-text);
+      padding-inline: 8px;
+      padding-block: 2px;
+      border-radius: 999px;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block: 2px;
+    }
+
+    .main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding-inline: 12px;
+      padding-block: 7px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: #EFECE5;
+    }
+
+    .nav-btn.is-active {
+      background-color: var(--purple);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.is-join {
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      border-color: #B4E352;
+    }
+
+    .nav-btn.is-join.is-active {
+      background-color: var(--ink);
+      color: var(--lime);
+      border-color: var(--ink);
+    }
+
+    /* Main Container */
+    .app-main {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      padding-inline: 16px;
+      padding-block-start: 20px;
+    }
+
+    .page-section {
+      display: none;
+    }
+
+    .page-section.is-visible {
+      display: block;
+      animation: fadeUp 0.22s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero & Search */
+    .hero-box {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      margin-block-end: 18px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-block-end: 16px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+    }
+
+    .lime-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding-inline: 10px;
+      padding-block: 3px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 14px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding-inline: 44px 16px;
+      padding-block: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--bg);
+      font-size: 0.98rem;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .search-input:focus {
+      background-color: #FFFFFF;
+      border-color: var(--purple);
+      outline: none;
+    }
+
+    /* Categories Strip */
+    .categories-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-block: 4px 10px;
+      scrollbar-width: thin;
+      margin-block-end: 12px;
+    }
+
+    .cat-chip {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--border);
+      background-color: var(--card);
+      color: var(--ink);
+      padding-inline: 16px;
+      padding-block: 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.16s ease;
+    }
+
+    .cat-chip:hover {
+      border-color: var(--purple);
+    }
+
+    .cat-chip.is-active {
+      background-color: var(--purple);
+      border-color: var(--purple);
+      color: #FFFFFF;
+    }
+
+    /* Controls Bar (Package Filter + Sort) */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 18px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding-inline: 14px;
+      padding-block: 10px;
+    }
+
+    .pkg-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      padding-inline: 13px;
+      padding-block: 6px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .sort-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .sort-select {
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      border-radius: 10px;
+      padding-inline: 10px;
+      padding-block: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .results-meta {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-block-end: 14px;
+      font-weight: 600;
+    }
+
+    /* YouTube-Style Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .ugc-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .ugc-card:hover {
+      transform: translateY(-3px);
+      border-color: #D5C9F5;
+      box-shadow: 0 14px 28px -10px rgba(89, 56, 214, 0.16);
+    }
+
+    /* 16:9 Thumbnail with abstract phone + play button */
+    .thumb-16-9 {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .thumb-phone {
+      width: 56px;
+      height: 92px;
+      border-radius: 12px;
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      background: rgba(23, 22, 41, 0.28);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .thumb-phone::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 6px;
+      width: 20px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .play-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(23, 22, 41, 0.3);
+      transition: transform 0.18s ease;
+    }
+
+    .ugc-card:hover .play-circle {
+      transform: scale(1.08);
+    }
+
+    .delivery-badge {
+      position: absolute;
+      inset-block-end: 10px;
+      inset-inline-end: 10px;
+      background-color: rgba(23, 22, 41, 0.84);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding-inline: 9px;
+      padding-block: 3px;
+      border-radius: 8px;
+    }
+
+    .cat-tag-pill {
+      position: absolute;
+      inset-block-start: 10px;
+      inset-inline-start: 10px;
+      background-color: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding-inline: 9px;
+      padding-block: 3px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--purple);
+    }
+
+    .creator-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--purple-light);
+      color: var(--purple-badge-text);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid #D5C9F5;
+    }
+
+    .avatar-circle.lg {
+      width: 68px;
+      height: 68px;
+      font-size: 1.8rem;
+    }
+
+    .creator-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .creator-name-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: var(--verified-bg);
+      color: var(--verified);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding-inline: 6px;
+      padding-block: 1px;
+      border-radius: 999px;
+    }
+
+    .followers-text {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .pricing-footer {
+      margin-block-start: auto;
+      padding-block-start: 10px;
+      border-block-start: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-start {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .badge-no-post {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--mint-bg);
+      color: #097A6A;
+      border: 1px solid #A9EDE2;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding-inline: 8px;
+      padding-block: 3px;
+      border-radius: 999px;
+    }
+
+    .badge-with-post {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--purple-light);
+      color: var(--purple-badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding-inline: 9px;
+      padding-block: 3px;
+      border-radius: 999px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-block-start: 4px;
+    }
+
+    .btn-primary {
+      background-color: var(--purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding-inline: 14px;
+      padding-block: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--purple-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding-inline: 14px;
+      padding-block: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--purple);
+      background-color: #FFFFFF;
+    }
+
+    /* Creator Detail Page */
+    .surface-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      margin-block-end: 18px;
+    }
+
+    .creator-cover {
+      height: 132px;
+      border-radius: 16px;
+      background: linear-gradient(125deg, #5938D6 0%, #311B8A 55%, #12B8A0 100%);
+      position: relative;
+      margin-block-end: 42px;
+    }
+
+    .creator-cover-badge {
+      position: absolute;
+      inset-block-start: 12px;
+      inset-inline-end: 12px;
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding-inline: 10px;
+      padding-block: 4px;
+      border-radius: 999px;
+    }
+
+    .creator-profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-block-start: -24px;
+      margin-block-end: 16px;
+    }
+
+    .creator-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-block: 16px;
+    }
+
+    .stat-box {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .samples-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-block-start: 10px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-block-start: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .packages-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .pkg-option {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background-color: var(--bg);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pkg-option.is-selected {
+      border-color: var(--purple);
+      background-color: #FFFFFF;
+      box-shadow: 0 8px 20px -8px rgba(89, 56, 214, 0.25);
+    }
+
+    .addons-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-start: 14px;
+    }
+
+    .addon-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background-color: var(--bg);
+      cursor: pointer;
+    }
+
+    .addon-row input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-order-bar {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: 45;
+      background-color: #FFFFFF;
+      border-block-start: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sticky);
+      padding-block: 12px;
+      padding-inline: 16px;
+      display: none;
+    }
+
+    .sticky-order-bar.is-visible {
+      display: block;
+    }
+
+    .sticky-inner {
+      max-inline-size: 1240px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .sticky-btn {
+      background-color: var(--purple);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 14px;
+      padding-inline: 22px;
+      padding-block: 12px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.02rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .sticky-btn:hover {
+      background-color: var(--purple-dark);
+    }
+
+    /* Stepper & Forms */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-block-end: 20px;
+    }
+
+    .step-pill {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: var(--bg);
+      border: 1.5px solid var(--border);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .step-pill.is-active {
+      background-color: var(--purple-light);
+      border-color: var(--purple);
+      color: var(--purple-badge-text);
+    }
+
+    .step-pill.is-done {
+      background-color: var(--mint-bg);
+      border-color: var(--mint);
+      color: #097A6A;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .form-grid.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background-color: var(--bg);
+      font-size: 0.95rem;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      background-color: #FFFFFF;
+      border-color: var(--purple);
+      outline: none;
+    }
+
+    .field-error {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    /* Dashboard */
+    .earnings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-block-end: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .earnings-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .earning-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .earning-card.highlight {
+      border-color: var(--purple);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7F4FF 100%);
+    }
+
+    .order-item-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-block-end: 12px;
+    }
+
+    .order-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding-inline: 10px;
+      padding-block: 3px;
+      border-radius: 999px;
+    }
+
+    .status-pending {
+      background-color: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .status-accepted {
+      background-color: var(--purple-light);
+      color: var(--purple-badge-text);
+    }
+
+    .status-completed {
+      background-color: var(--mint-bg);
+      color: #097A6A;
+    }
+
+    .net-box {
+      background-color: var(--card);
+      border: 1.5px dashed var(--purple);
+      border-radius: 14px;
+      padding: 14px;
+      margin-block: 14px;
+    }
+
+    .demo-banner {
+      background-color: var(--lime);
+      color: var(--lime-ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Preview Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(23, 22, 41, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: var(--card);
+      border-radius: var(--radius-card);
+      max-inline-size: 460px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#/" class="brand-link" aria-label="العودة إلى الرئيسية في تمام ريل">
+        <!-- SVG Logo 64x64: rounded purple square rx=17, white checkmark + lime play triangle -->
+        <svg width="46" height="46" viewBox="0 0 64 64" role="img" aria-label="شعار تمام ريل">
+          <rect x="2" y="2" width="60" height="60" rx="17" fill="#5938D6" />
+          <path
+            d="M16 33.5L24.5 42L41.5 23"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="5.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <polygon points="39,29 53,37 39,45" fill="#C7F36B" />
+        </svg>
+        <span class="brand-wordmark">تمام ريل</span>
+        <span class="brand-sub">UGC</span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-btn is-active" data-nav="#/">الرئيسية</button>
+        <button type="button" class="nav-btn" data-nav="#/order">الطلب</button>
+        <button type="button" class="nav-btn" data-nav="#/creator-dashboard">لوحة المبدع</button>
+        <button type="button" class="nav-btn is-join" data-nav="#/join">تسجيل المبدع</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="appMain">
+    <!-- 1) HOME PAGE (#/) -->
+    <section id="page-home" class="page-section is-visible" aria-label="الرئيسية - استعراض فيديوهات UGC">
+      <div class="hero-box">
+        <div class="hero-top">
+          <h1 class="hero-title">
+            فيديوهات <span class="lime-pill">UGC</span> عربية أصلية بأسعار ثابتة وواضحة
+          </h1>
+          <p class="hero-desc">
+            اختر مبدعًا عربيًا في إسرائيل واطلب فيديو إعلاني جاهز بباقة <strong>«بدون نشر»</strong> أو <strong>«مع نشر»</strong> على حساب المبدع.
+          </p>
+        </div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+          <input
+            id="searchInput"
+            type="search"
+            class="search-input"
+            placeholder="ابحث عن مبدع، منتج، أو فكرة فيديو (مثال: عناية بالبشرة، قهوة، تطبيق)..."
+            aria-label="ابحث عن فيديو أو مبدع"
+          />
+        </div>
+      </div>
+
+      <!-- Categories Strip -->
+      <div id="categoriesStrip" class="categories-strip" role="tablist" aria-label="فئات المحتوى"></div>
+
+      <!-- Package Filter & Sort -->
+      <div class="controls-bar">
+        <div class="pkg-filter-group" role="group" aria-label="فلترة حسب نوع الباقة">
+          <button type="button" class="filter-pill is-active" data-pkg-filter="all">جميع الباقات</button>
+          <button type="button" class="filter-pill" data-pkg-filter="no-post">بدون نشر فقط</button>
+          <button type="button" class="filter-pill" data-pkg-filter="with-post">يشمل «مع نشر»</button>
+        </div>
+
+        <div class="sort-box">
+          <label for="sortSelect">ترتيب:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="default">الأكثر ملاءمة</option>
+            <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+            <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="resultsMeta" class="results-meta" aria-live="polite"></div>
+
+      <!-- Cards Grid -->
+      <div id="cardsGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- 2) CREATOR PAGE (#/creator/ID) -->
+    <section id="page-creator" class="page-section" aria-label="صفحة المبدع">
+      <div style="margin-block-end: 12px;">
+        <button type="button" class="btn-secondary" id="backToHomeBtn">← العودة إلى الرئيسية</button>
+      </div>
+      <div id="creatorDetailContainer"></div>
+    </section>
+
+    <!-- 3) ORDER FLOW (#/order) -->
+    <section id="page-order" class="page-section" aria-label="إتمام طلب فيديو UGC">
+      <div class="surface-card">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-block-end: 14px;">
+          <h1 class="heading-font" style="margin: 0; font-size: 1.45rem;">طلب فيديو UGC جديد</h1>
+          <span id="autoSaveIndicator" style="font-size: 0.82rem; color: #097A6A; font-weight: 700;">✓ حفظ تلقائي مفعّل</span>
+        </div>
+
+        <!-- 3 Steps Progress -->
+        <div class="stepper" role="list" aria-label="خطوات الطلب">
+          <div class="step-pill is-active" id="stepPill1" role="listitem">1. الباقة والإضافات</div>
+          <div class="step-pill" id="stepPill2" role="listitem">2. تفاصيل المنتج</div>
+          <div class="step-pill" id="stepPill3" role="listitem">3. الملخص والدفع</div>
+        </div>
+
+        <div id="orderStepContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4) CREATOR DASHBOARD (#/creator-dashboard) -->
+    <section id="page-dashboard" class="page-section" aria-label="لوحة تحكم المبدع">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-block-end: 16px;">
+        <div>
+          <h1 class="heading-font" style="margin: 0; font-size: 1.45rem;">لوحة المبدع — الأرباح والطلبات</h1>
+          <p style="margin: 4px 0 0; color: var(--ink-muted); font-size: 0.9rem;">
+            عمولة المنصة ثابتة <strong class="num">15%</strong> ويظهر صافي أرباحك مباشرة أمام كل طلب.
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" id="resetDemoOrdersBtn">إعادة ضبط الطلبات التجريبية</button>
+      </div>
+
+      <div id="earningsSummary" class="earnings-grid"></div>
+
+      <div class="surface-card">
+        <h2 class="heading-font" style="margin: 0 0 14px; font-size: 1.15rem;">قائمة الطلبات الواردة</h2>
+        <div id="dashboardOrdersList"></div>
+      </div>
+    </section>
+
+    <!-- 5) JOIN AS CREATOR (#/join) -->
+    <section id="page-join" class="page-section" aria-label="تسجيل مبدع جديد">
+      <div class="surface-card" style="max-inline-size: 740px; margin-inline: auto;">
+        <h1 class="heading-font" style="margin: 0 0 6px; font-size: 1.45rem;">انضم كمبدع في تمام ريل</h1>
+        <p style="margin: 0 0 18px; color: var(--ink-muted);">
+          حدّد أسعارك الثابتة لباقتي «بدون نشر» و«مع نشر»، وشاهد صافي دخلك بعد خصم عمولة <span class="num">15%</span> فورًا.
+        </p>
+
+        <form id="joinCreatorForm" novalidate>
+          <div class="form-grid two-col">
+            <div class="field-group">
+              <label for="joinName" class="field-label">الاسم الكامل أو الاسم الفني *</label>
+              <input id="joinName" name="name" type="text" class="field-input" placeholder="مثال: ريم خطيب" required />
+              <span class="field-error" id="errJoinName"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="joinCategory" class="field-label">الفئة الأساسية *</label>
+              <select id="joinCategory" name="category" class="field-select" required>
+                <option value="">اختر الفئة</option>
+                <option value="جمال">جمال</option>
+                <option value="طعام">طعام</option>
+                <option value="أزياء">أزياء</option>
+                <option value="منزل">منزل</option>
+                <option value="تطبيقات">تطبيقات</option>
+                <option value="تقنية">تقنية</option>
+              </select>
+              <span class="field-error" id="errJoinCategory"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="joinInstagram" class="field-label">حساب إنستغرام (Instagram) *</label>
+              <input id="joinInstagram" name="instagram" type="text" class="field-input" placeholder="@reem.ugc" required />
+              <span class="field-error" id="errJoinInstagram"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="joinTiktok" class="field-label">حساب تيك توك (TikTok) *</label>
+              <input id="joinTiktok" name="tiktok" type="text" class="field-input" placeholder="@reem.reels" required />
+              <span class="field-error" id="errJoinTiktok"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="joinPriceNoPost" class="field-label">سعر باقة «بدون نشر» (₪) *</label>
+              <input id="joinPriceNoPost" name="priceNoPost" type="number" min="50" step="10" class="field-input num" placeholder="450" required />
+              <span class="field-error" id="errJoinPriceNoPost"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="joinPriceWithPost" class="field-label">سعر باقة «مع نشر» (₪) *</label>
+              <input id="joinPriceWithPost" name="priceWithPost" type="number" min="50" step="10" class="field-input num" placeholder="700" required />
+              <span class="field-error" id="errJoinPriceWithPost"></span>
+            </div>
+          </div>
+
+          <!-- Live 15% Net Calculation Box -->
+          <div class="net-box" aria-live="polite">
+            <div style="font-weight: 700; margin-block-end: 8px; color: var(--purple-badge-text);">
+              الحساب الفوري لصافي أرباحك (بعد عمولة 15%):
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.94rem;">
+              <div>
+                صافي «بدون نشر»: <strong id="calcNetNoPost" class="num">₪0</strong>
+              </div>
+              <div>
+                صافي «مع نشر»: <strong id="calcNetWithPost" class="num">₪0</strong>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="padding-inline: 22px; padding-block: 11px;">
+            إرسال طلب الانضمام وحفظ البيانات
+          </button>
+        </form>
+
+        <div id="joinSuccessBox" style="display: none; margin-block-start: 18px;" class="surface-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Order Bar (Shown on Creator Detail) -->
+  <div id="stickyOrderBar" class="sticky-order-bar" aria-live="polite">
+    <div class="sticky-inner">
+      <div>
+        <div id="stickySummaryText" style="font-size: 0.85rem; color: var(--ink-muted); font-weight: 600;"></div>
+        <div style="font-weight: 700; font-size: 1.05rem;">
+          الإجمالي: <span id="stickyTotalPrice" class="num" style="color: var(--purple); font-size: 1.2rem;">₪0</span>
+        </div>
+      </div>
+      <button type="button" id="stickyOrderBtn" class="sticky-btn">
+        اطلب الآن · <span id="stickyBtnPrice" class="num">₪0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Video Preview Modal -->
+  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-block-end: 12px;">
+        <h2 id="previewModalTitle" class="heading-font" style="margin: 0; font-size: 1.15rem;">معاينة نموذج الفيديو</h2>
+        <button type="button" id="closePreviewBtn" class="btn-secondary" style="padding: 6px 12px;">إغلاق</button>
+      </div>
+      <div id="previewModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const CATEGORIES = ["الكل", "جمال", "طعام", "أزياء", "منزل", "تطبيقات", "تقنية"];
+
+      // 12 Mock UGC Listings / Creators
+      const INITIAL_CREATORS = [
+        {
+          id: "maya-nassar",
+          name: "مايا نصّار",
+          verified: true,
+          category: "جمال",
+          title: "روتين عناية صباحي بسيروم الهيالورونيك بإضاءة طبيعية",
+          deliveryDays: 3,
+          followers: "48.2K",
+          igFollowers: "29.4K",
+          ttFollowers: "18.8K",
+          rating: "4.9 ★",
+          priceNoPost: 480,
+          priceWithPost: 740,
+          gradFrom: "#6D28D9",
+          gradTo: "#EC4899",
+          bio: "صانعة محتوى UGC متخصصة في منتجات العناية بالبشرة والجمال بأسلوب عفوي قريب من المتابعين في حيفا والناصرة.",
+          samples: ["تجربة سيروم ليلي", "مقارنة ترطيب 7 أيام", "حقيبة السفر الجمالية"]
+        },
+        {
+          id: "tariq-mansour",
+          name: "طارق منصور",
+          verified: true,
+          category: "طعام",
+          title: "تحضير قهوة مختصة منزلية وتقييم سريع بأسلوب شبابي",
+          deliveryDays: 2,
+          followers: "64.5K",
+          igFollowers: "22.1K",
+          ttFollowers: "42.4K",
+          rating: "4.8 ★",
+          priceNoPost: 420,
+          priceWithPost: 690,
+          gradFrom: "#EA580C",
+          gradTo: "#F59E0B",
+          bio: "أقدم مراجعات حماسية وسريعة للمطاعم، القهوة، والمنتجات الغذائية مع صوت واضح وإيقاع سريع مناسب للريلز وتيك توك.",
+          samples: ["إسبريسو الصباح", "سناك بعد التمرين", "تذوق صلصات حارة"]
+        },
+        {
+          id: "lina-haddad",
+          name: "لينا حدّاد",
+          verified: true,
+          category: "أزياء",
+          title: "تنسيق 3 إطلالات يومية مريحة لقطعة أساسية واحدة",
+          deliveryDays: 4,
+          followers: "81.0K",
+          igFollowers: "53.0K",
+          ttFollowers: "28.0K",
+          rating: "5.0 ★",
+          priceNoPost: 560,
+          priceWithPost: 890,
+          gradFrom: "#5938D6",
+          gradTo: "#12B8A0",
+          bio: "أساعد العلامات التجارية للأزياء والإكسسوارات على إبراز جودة القماش والحركة الطبيعية أمام الكاميرا.",
+          samples: ["إطلالة العمل اليومية", "تنسيق خريفي سريع", "تفاصيل الإكسسوارات"]
+        },
+        {
+          id: "yousef-darwish",
+          name: "يوسف درويش",
+          verified: true,
+          category: "تقنية",
+          title: "مراجعة عملية لسماعات لاسلكية أثناء المشي والعمل المكتبي",
+          deliveryDays: 3,
+          followers: "39.7K",
+          igFollowers: "14.2K",
+          ttFollowers: "25.5K",
+          rating: "4.9 ★",
+          priceNoPost: 520,
+          priceWithPost: 780,
+          gradFrom: "#1E293B",
+          gradTo: "#5938D6",
+          bio: "أشرح مزايا الأجهزة الذكية والإكسسوارات التقنية بلغة عربية بسيطة ومقنعة للمستهلك المحلي.",
+          samples: ["اختبار عزل الضوضاء", "فتح الصندوق بوضوح", "إعدادات المكتب الذكي"]
+        },
+        {
+          id: "noor-khaled",
+          name: "نور خالد",
+          verified: false,
+          category: "منزل",
+          title: "تنظيم زاوية المطبخ والقهوة بأدوات تخزين ذكية",
+          deliveryDays: 3,
+          followers: "27.4K",
+          igFollowers: "16.9K",
+          ttFollowers: "10.5K",
+          rating: "4.7 ★",
+          priceNoPost: 390,
+          priceWithPost: 610,
+          gradFrom: "#0D9488",
+          gradTo: "#84CC16",
+          bio: "محتوى دافئ ومنظّم يركّز على حلول ترتيب البيت والمنتجات العملية التي توفر الوقت والمساحة.",
+          samples: ["قبل وبعد ترتيب الخزانة", "أدوات التنظيف السريع", "ركن الضيافة"]
+        },
+        {
+          id: "adam-zaidan",
+          name: "آدم زيدان",
+          verified: true,
+          category: "تطبيقات",
+          title: "كيف وفّرت ساعة يوميًا باستخدام تطبيق إدارة مهام ومصاريف",
+          deliveryDays: 2,
+          followers: "53.8K",
+          igFollowers: "19.8K",
+          ttFollowers: "34.0K",
+          rating: "4.8 ★",
+          priceNoPost: 450,
+          priceWithPost: 710,
+          gradFrom: "#4338CA",
+          gradTo: "#06B6D4",
+          bio: "متخصص في فيديوهات شرح التطبيقات والمنصات الرقمية بأسلوب خطاف (Hook) واضح خلال أول 3 ثوانٍ.",
+          samples: ["جولة داخل التطبيق", "3 حيل مختصرة", "تجربة المستخدم الأولى"]
+        },
+        {
+          id: "sara-abed",
+          name: "سارة عابد",
+          verified: true,
+          category: "جمال",
+          title: "إطلالة مكياج ناعمة تدوم طوال اليوم بدون تكتل",
+          deliveryDays: 4,
+          followers: "72.1K",
+          igFollowers: "46.0K",
+          ttFollowers: "26.1K",
+          rating: "4.9 ★",
+          priceNoPost: 540,
+          priceWithPost: 850,
+          gradFrom: "#DB2777",
+          gradTo: "#7C3AED",
+          bio: "أقدم فيديوهات UGC تبرز ملمس المنتجات والنتائج الواقعية تحت إضاءة النهار والداخل.",
+          samples: ["اختبار الثبات 8 ساعات", "درجات أحمر الشفاه", "روتين سريع للمناسبات"]
+        },
+        {
+          id: "karim-boulos",
+          name: "كريم بولس",
+          verified: false,
+          category: "طعام",
+          title: "وصفة سريعة بـ 4 مكونات مع منتج غذائي محلي",
+          deliveryDays: 2,
+          followers: "31.6K",
+          igFollowers: "12.0K",
+          ttFollowers: "19.6K",
+          rating: "4.8 ★",
+          priceNoPost: 380,
+          priceWithPost: 590,
+          gradFrom: "#D97706",
+          gradTo: "#DC2626",
+          bio: "أحب تصوير الأطعمة والمشروبات بلقطات قريبة مشوّقة وصوت تحضير طبيعي يجذب المشاهد.",
+          samples: ["فطور سريع في 5 دقائق", "صلصة منزلية مميزة", "تحلية باردة"]
+        },
+        {
+          id: "dina-salem",
+          name: "دينا سالم",
+          verified: true,
+          category: "أزياء",
+          title: "مراجعة قياسات وخامات عبايات وملابس كاجوال محتشمة",
+          deliveryDays: 3,
+          followers: "60.9K",
+          igFollowers: "38.5K",
+          ttFollowers: "22.4K",
+          rating: "4.9 ★",
+          priceNoPost: 500,
+          priceWithPost: 790,
+          gradFrom: "#5938D6",
+          gradTo: "#F43F5E",
+          bio: "أساعد المتسوقات على اختيار المقاس المناسب بثقة من خلال عرض التفاصيل والقياسات بدقة.",
+          samples: ["دليل المقاسات", "حركة القماش", "تنسيق للعيد"]
+        },
+        {
+          id: "rami-qasem",
+          name: "رامي قاسم",
+          verified: true,
+          category: "تقنية",
+          title: "اختبار شاحن سريع وباور بانك أثناء التنقل والسفر",
+          deliveryDays: 3,
+          followers: "44.0K",
+          igFollowers: "17.5K",
+          ttFollowers: "26.5K",
+          rating: "4.7 ★",
+          priceNoPost: 460,
+          priceWithPost: 720,
+          gradFrom: "#0F172A",
+          gradTo: "#12B8A0",
+          bio: "أختبر المنتجات التقنية في سيناريوهات يومية حقيقية وأعرض النتائج بشفافية.",
+          samples: ["سرعة الشحن الفعلية", "حقيبة السفر التقنية", "مقارنة كوابل"]
+        },
+        {
+          id: "hala-shhadeh",
+          name: "هالة شحادة",
+          verified: false,
+          category: "منزل",
+          title: "تعطير المنزل وتجديد غرفة المعيشة بلمسات بسيطة",
+          deliveryDays: 4,
+          followers: "23.8K",
+          igFollowers: "15.2K",
+          ttFollowers: "8.6K",
+          rating: "4.8 ★",
+          priceNoPost: 370,
+          priceWithPost: 580,
+          gradFrom: "#059669",
+          gradTo: "#5938D6",
+          bio: "أصنع محتوى مريح للعين يبرز أجواء المنزل، الموزّعات العطرية، والإكسسوارات الداخلية.",
+          samples: ["أجواء المساء الهادئة", "تغيير غطاء الوسائد", "موزّع الروائح"]
+        },
+        {
+          id: "omar-jabbarin",
+          name: "عمر جبارين",
+          verified: true,
+          category: "تطبيقات",
+          title: "تجربة حجز وتوصيل سريع عبر تطبيق خدمات يومية",
+          deliveryDays: 2,
+          followers: "49.3K",
+          igFollowers: "21.0K",
+          ttFollowers: "28.3K",
+          rating: "4.9 ★",
+          priceNoPost: 440,
+          priceWithPost: 695,
+          gradFrom: "#5938D6",
+          gradTo: "#0EA5E9",
+          bio: "أقدّم سيناريوهات واقعية توضّح كيف يحل التطبيق مشكلة يومية للمستخدم خطوة بخطوة.",
+          samples: ["من الطلب إلى الاستلام", "ميزة التتبع المباشر", "نصائح للمستخدمين"]
+        }
+      ];
+
+      const DEFAULT_ORDERS = [
+        {
+          id: "TR-1041",
+          creatorName: "مايا نصّار",
+          productName: "سيروم فيتامين سي",
+          packageType: "with-post",
+          packageLabel: "مع نشر",
+          price: 740,
+          status: "pending",
+          statusLabel: "قيد الانتظار"
+        },
+        {
+          id: "TR-1042",
+          creatorName: "طارق منصور",
+          productName: "مطحنة قهوة يدوية",
+          packageType: "no-post",
+          packageLabel: "بدون نشر",
+          price: 420,
+          status: "accepted",
+          statusLabel: "تم القبول"
+        },
+        {
+          id: "TR-1043",
+          creatorName: "لينا حدّاد",
+          productName: "مجموعة أوشحة صوفية",
+          packageType: "with-post",
+          packageLabel: "مع نشر",
+          price: 890,
+          status: "completed",
+          statusLabel: "مكتمل"
+        }
+      ];
+
+      const STORAGE_KEYS = {
+        CREATORS: "tamamreel_creators_v1",
+        ORDERS: "tamamreel_orders_v1",
+        DRAFT_ORDER: "tamamreel_draft_order_v1"
+      };
+
+      // State
+      const state = {
+        category: "الكل",
+        search: "",
+        pkgFilter: "all",
+        sortBy: "default",
+        activeCreatorId: INITIAL_CREATORS[0].id,
+        selectedPackage: "no-post", // "no-post" | "with-post"
+        addonPaidAds: false, // +25%
+        addonRawFiles: false, // +25%
+        orderStep: 1, // 1 | 2 | 3
+        draftOrder: {
+          creatorId: INITIAL_CREATORS[0].id,
+          packageType: "no-post",
+          addonPaidAds: false,
+          addonRawFiles: false,
+          productName: "",
+          productUrl: "",
+          videoScript: "",
+          brandEmail: "",
+          paymentComplete: false
+        },
+        creators: loadCreators(),
+        orders: loadOrders()
+      };
+
+      function loadCreators() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CREATORS));
+          if (Array.isArray(saved) && saved.length >= 12) return saved;
+        } catch (_) {}
+        return [...INITIAL_CREATORS];
+      }
+
+      function saveCreators() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CREATORS, JSON.stringify(state.creators));
+        } catch (_) {}
+      }
+
+      function loadOrders() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS));
+          if (Array.isArray(saved) && saved.length > 0) return saved;
+        } catch (_) {}
+        return [...DEFAULT_ORDERS];
+      }
+
+      function saveOrders() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+        } catch (_) {}
+      }
+
+      function loadDraft() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.DRAFT_ORDER));
+          if (saved && typeof saved === "object") {
+            state.draftOrder = { ...state.draftOrder, ...saved };
+            state.activeCreatorId = state.draftOrder.creatorId || state.creators[0].id;
+            state.selectedPackage = state.draftOrder.packageType || "no-post";
+            state.addonPaidAds = Boolean(state.draftOrder.addonPaidAds);
+            state.addonRawFiles = Boolean(state.draftOrder.addonRawFiles);
+          }
+        } catch (_) {}
+      }
+
+      function saveDraft() {
+        state.draftOrder.creatorId = state.activeCreatorId;
+        state.draftOrder.packageType = state.selectedPackage;
+        state.draftOrder.addonPaidAds = state.addonPaidAds;
+        state.draftOrder.addonRawFiles = state.addonRawFiles;
+        try {
+          localStorage.setItem(STORAGE_KEYS.DRAFT_ORDER, JSON.stringify(state.draftOrder));
+          const ind = document.getElementById("autoSaveIndicator");
+          if (ind) {
+            ind.textContent = "✓ تم الحفظ تلقائيًا";
+            setTimeout(() => {
+              if (ind) ind.textContent = "✓ حفظ تلقائي مفعّل";
+            }, 1400);
+          }
+        } catch (_) {}
+      }
+
+      function formatILS(amount) {
+        return "₪" + Math.round(Number(amount) || 0);
+      }
+
+      function calcConfiguredTotal(creator, pkgType, paidAds, rawFiles) {
+        const base = pkgType === "with-post" ? creator.priceWithPost : creator.priceNoPost;
+        let multiplier = 1;
+        if (paidAds) multiplier += 0.25;
+        if (rawFiles) multiplier += 0.25;
+        return Math.round(base * multiplier);
+      }
+
+      function getCreatorById(id) {
+        return state.creators.find((c) => c.id === id) || state.creators[0];
+      }
+
+      function getInitialLetter(name) {
+        const clean = (name || "").trim();
+        return clean ? clean.charAt(0) : "ت";
+      }
+
+      // Router (#/, #/creator/ID, #/order, #/creator-dashboard, #/join)
+      function navigate(hash) {
+        if (!hash.startsWith("#")) hash = "#" + hash;
+        if (window.location.hash !== hash) {
+          window.location.hash = hash;
+        } else {
+          handleRoute();
+        }
+      }
+
+      function handleRoute() {
+        const rawHash = window.location.hash || "#/";
+        const pages = {
+          home: document.getElementById("page-home"),
+          creator: document.getElementById("page-creator"),
+          order: document.getElementById("page-order"),
+          dashboard: document.getElementById("page-dashboard"),
+          join: document.getElementById("page-join")
+        };
+
+        Object.values(pages).forEach((el) => el.classList.remove("is-visible"));
+
+        // Update nav active states
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          const target = btn.getAttribute("data-nav");
+          const isMatch =
+            (target === "#/" && rawHash === "#/") ||
+            (target !== "#/" && rawHash.startsWith(target));
+          btn.classList.toggle("is-active", isMatch);
+        });
+
+        const stickyBar = document.getElementById("stickyOrderBar");
+
+        if (rawHash.startsWith("#/creator/")) {
+          const creatorId = decodeURIComponent(rawHash.replace("#/creator/", "").trim());
+          state.activeCreatorId = getCreatorById(creatorId).id;
+          pages.creator.classList.add("is-visible");
+          renderCreatorDetail();
+          stickyBar.classList.add("is-visible");
+        } else if (rawHash === "#/order") {
+          pages.order.classList.add("is-visible");
+          renderOrderPage();
+          stickyBar.classList.remove("is-visible");
+        } else if (rawHash === "#/creator-dashboard") {
+          pages.dashboard.classList.add("is-visible");
+          renderDashboard();
+          stickyBar.classList.remove("is-visible");
+        } else if (rawHash === "#/join") {
+          pages.join.classList.add("is-visible");
+          updateJoinNetCalc();
+          stickyBar.classList.remove("is-visible");
+        } else {
+          pages.home.classList.add("is-visible");
+          renderHome();
+          stickyBar.classList.remove("is-visible");
+        }
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+
+      // 1) Render Home (#/)
+      function renderCategories() {
+        const strip = document.getElementById("categoriesStrip");
+        strip.innerHTML = CATEGORIES.map((cat) => {
+          const active = state.category === cat ? "is-active" : "";
+          return `<button type="button" class="cat-chip ${active}" role="tab" aria-selected="${state.category === cat}" data-cat="${cat}">${cat}</button>`;
+        }).join("");
+
+        strip.querySelectorAll(".cat-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.category = btn.getAttribute("data-cat");
+            renderCategories();
+            renderCardsGrid();
+          });
+        });
+      }
+
+      function getFilteredCreators() {
+        const q = state.search.trim().toLowerCase();
+        let list = state.creators.filter((c) => {
+          const catOk = state.category === "الكل" || c.category === state.category;
+          const pkgOk =
+            state.pkgFilter === "all" ||
+            (state.pkgFilter === "no-post" && c.priceNoPost > 0) ||
+            (state.pkgFilter === "with-post" && c.priceWithPost > 0);
+          const textBlob = `${c.name} ${c.title} ${c.category} ${c.bio}`.toLowerCase();
+          const searchOk = !q || textBlob.includes(q);
+          return catOk && pkgOk && searchOk;
+        });
+
+        if (state.sortBy === "price-asc") {
+          list = [...list].sort((a, b) => a.priceNoPost - b.priceNoPost);
+        } else if (state.sortBy === "price-desc") {
+          list = [...list].sort((a, b) => b.priceNoPost - a.priceNoPost);
+        }
+        return list;
+      }
+
+      function renderCardsGrid() {
+        const grid = document.getElementById("cardsGrid");
+        const meta = document.getElementById("resultsMeta");
+        const list = getFilteredCreators();
+
+        meta.textContent = `عرض ${list.length} من أصل ${state.creators.length} مبدعًا وفيديو UGC`;
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <p class="heading-font" style="margin: 0 0 8px; font-size: 1.15rem;">لا توجد نتائج مطابقة للبحث أو الفلتر</p>
+              <p style="margin: 0 0 14px; color: var(--ink-muted);">جرّب كلمة بحث أخرى أو اختر «الكل» في الفئات.</p>
+              <button type="button" class="btn-primary" id="clearFiltersBtn">إعادة ضبط الفلاتر</button>
+            </div>
+          `;
+          const clearBtn = document.getElementById("clearFiltersBtn");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", () => {
+              state.category = "الكل";
+              state.search = "";
+              state.pkgFilter = "all";
+              state.sortBy = "default";
+              document.getElementById("searchInput").value = "";
+              document.getElementById("sortSelect").value = "default";
+              document.querySelectorAll("[data-pkg-filter]").forEach((b) => {
+                b.classList.toggle("is-active", b.getAttribute("data-pkg-filter") === "all");
+              });
+              renderCategories();
+              renderCardsGrid();
+            });
+          }
+          return;
+        }
+
+        grid.innerHTML = list
+          .map((c) => {
+            const verifiedHtml = c.verified
+              ? `<span class="verified-badge" title="حساب موثّق" aria-label="حساب موثّق">
+                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                     <path d="M12 2L14.9 4.6L18.8 4.4L19.6 8.2L22.8 10.4L21.3 14L22.8 17.6L19.6 19.8L18.8 23.6L14.9 23.4L12 26L9.1 23.4L5.2 23.6L4.4 19.8L1.2 17.6L2.7 14L1.2 10.4L4.4 8.2L5.2 4.4L9.1 4.6L12 2Z" transform="translate(0 -1) scale(0.96)"/>
+                   </svg>
+                   موثّق
+                 </span>`
+              : "";
+
+            return `
+              <article class="ugc-card" aria-label="${c.title}">
+                <div
+                  class="thumb-16-9"
+                  style="background: linear-gradient(135deg, ${c.gradFrom}, ${c.gradTo});"
+                  data-preview-id="${c.id}"
+                  role="button"
+                  tabindex="0"
+                  aria-label="معاينة فيديو ${c.title}"
+                >
+                  <span class="cat-tag-pill">${c.category}</span>
+                  <div class="thumb-phone" aria-hidden="true">
+                    <span class="play-circle">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6,4 20,12 6,20" />
+                      </svg>
+                    </span>
+                  </div>
+                  <span class="delivery-badge num">تسليم خلال ${c.deliveryDays} أيام</span>
+                </div>
+
+                <div class="card-body">
+                  <h2 class="card-title" data-creator-id="${c.id}">${c.title}</h2>
+
+                  <div class="creator-row" data-creator-id="${c.id}">
+                    <span class="avatar-circle" aria-hidden="true">${getInitialLetter(c.name)}</span>
+                    <div class="creator-meta">
+                      <span class="creator-name-line">
+                        <span>${c.name}</span>
+                        ${verifiedHtml}
+                      </span>
+                      <span class="followers-text num">${c.followers} متابع</span>
+                    </div>
+                  </div>
+
+                  <div class="pricing-footer">
+                    <div>
+                      <div class="price-start num">ابتداءً من ${formatILS(c.priceNoPost)}</div>
+                      <span class="badge-no-post">بدون نشر</span>
+                    </div>
+                    <span class="badge-with-post num">مع نشر ${formatILS(c.priceWithPost)}</span>
+                  </div>
+
+                  <div class="card-actions">
+                    <button type="button" class="btn-primary" style="flex: 1;" data-order-creator="${c.id}">
+                      اطلب الآن
+                    </button>
+                    <button type="button" class="btn-secondary" data-creator-id="${c.id}">
+                      الملف الشخصي
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        // Bind card interactions
+        grid.querySelectorAll("[data-preview-id]").forEach((el) => {
+          const openPreview = () => openVideoPreview(el.getAttribute("data-preview-id"));
+          el.addEventListener("click", openPreview);
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openPreview();
+            }
+          });
+        });
+
+        grid.querySelectorAll("[data-creator-id]").forEach((el) => {
+          el.addEventListener("click", () => {
+            navigate("#/creator/" + encodeURIComponent(el.getAttribute("data-creator-id")));
+          });
+        });
+
+        grid.querySelectorAll("[data-order-creator]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cid = btn.getAttribute("data-order-creator");
+            const c = getCreatorById(cid);
+            state.activeCreatorId = c.id;
+            state.selectedPackage = "no-post";
+            state.addonPaidAds = false;
+            state.addonRawFiles = false;
+            state.orderStep = 1;
+            state.draftOrder.paymentComplete = false;
+            saveDraft();
+            navigate("#/order");
+          });
+        });
+      }
+
+      function renderHome() {
+        renderCategories();
+        renderCardsGrid();
+      }
+
+      // Preview Modal
+      function openVideoPreview(creatorId) {
+        const c = getCreatorById(creatorId);
+        const modal = document.getElementById("previewModal");
+        const titleEl = document.getElementById("previewModalTitle");
+        const bodyEl = document.getElementById("previewModalBody");
+
+        titleEl.textContent = c.title;
+        bodyEl.innerHTML = `
+          <div style="aspect-ratio: 16/9; border-radius: 14px; background: linear-gradient(135deg, ${c.gradFrom}, ${c.gradTo}); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; padding: 16px; text-align: center; margin-block-end: 14px;">
+            <div class="thumb-phone" style="margin-block-end: 10px;">
+              <span class="play-circle">▶</span>
+            </div>
+            <div style="font-weight: 700; font-size: 0.95rem;">نموذج عرض UGC عمودي (9:16) بإطار عرض 16:9</div>
+            <div style="font-size: 0.82rem; opacity: 0.92; margin-block-start: 4px;">المبدع: ${c.name} · التسليم خلال <span class="num">${c.deliveryDays}</span> أيام</div>
+          </div>
+          <p style="margin: 0 0 14px; color: var(--ink-muted); font-size: 0.92rem;">${c.bio}</p>
+          <div style="display: flex; gap: 10px; justify-content: flex-end;">
+            <button type="button" class="btn-secondary" data-creator-id="${c.id}" id="modalGoProfile">عرض الباقات</button>
+            <button type="button" class="btn-primary" id="modalGoOrder">اطلب هذا الفيديو</button>
+          </div>
+        `;
+
+        modal.classList.add("is-open");
+
+        document.getElementById("modalGoProfile").addEventListener("click", () => {
+          modal.classList.remove("is-open");
+          navigate("#/creator/" + encodeURIComponent(c.id));
+        });
+
+        document.getElementById("modalGoOrder").addEventListener("click", () => {
+          modal.classList.remove("is-open");
+          state.activeCreatorId = c.id;
+          state.selectedPackage = "no-post";
+          state.addonPaidAds = false;
+          state.addonRawFiles = false;
+          state.orderStep = 1;
+          state.draftOrder.paymentComplete = false;
+          saveDraft();
+          navigate("#/order");
+        });
+      }
+
+      // 2) Render Creator Profile (#/creator/ID)
+      function renderCreatorDetail() {
+        const c = getCreatorById(state.activeCreatorId);
+        state.activeCreatorId = c.id;
+        const container = document.getElementById("creatorDetailContainer");
+
+        const verifiedHtml = c.verified
+          ? `<span class="verified-badge" style="font-size: 0.8rem; padding-inline: 8px; padding-block: 2px;">✓ موثّق</span>`
+          : "";
+
+        const samplesHtml = (c.samples || ["نموذج أول", "نموذج ثاني", "نموذج ثالث"])
+          .slice(0, 3)
+          .map(
+            (label, idx) => `
+            <div style="aspect-ratio: 16/9; border-radius: 14px; background: linear-gradient(${120 + idx * 25}deg, ${c.gradFrom}, ${c.gradTo}); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; padding: 8px; text-align: center;">
+              <span style="font-weight: 700; font-size: 0.82rem;">${label}</span>
+              <span style="font-size: 0.72rem; opacity: 0.88;">UGC 16:9</span>
+            </div>
+          `
+          )
+          .join("");
+
+        container.innerHTML = `
+          <div class="surface-card">
+            <div class="creator-cover">
+              <span class="creator-cover-badge">${c.category}</span>
+            </div>
+
+            <div class="creator-profile-header">
+              <div class="creator-identity">
+                <span class="avatar-circle lg" aria-hidden="true">${getInitialLetter(c.name)}</span>
+                <div>
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <h1 class="heading-font" style="margin: 0; font-size: 1.45rem;">${c.name}</h1>
+                    ${verifiedHtml}
+                  </div>
+                  <p style="margin: 4px 0 0; color: var(--ink-muted); font-size: 0.9rem;">
+                    مدة التسليم المعتادة: <strong class="num">${c.deliveryDays}</strong> أيام عمل
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin: 0 0 14px; color: var(--ink);">${c.bio}</p>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <div class="stat-val num">${c.igFollowers || c.followers}</div>
+                <div class="stat-lbl">إنستغرام</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val num">${c.ttFollowers || c.followers}</div>
+                <div class="stat-lbl">تيك توك</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val num">${c.rating || "4.9 ★"}</div>
+                <div class="stat-lbl">التقييم</div>
+              </div>
+            </div>
+
+            <div style="margin-block-start: 18px;">
+              <h2 class="heading-font" style="margin: 0; font-size: 1.1rem;">أعمال سابقة (3 نماذج)</h2>
+              <div class="samples-grid">${samplesHtml}</div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <h2 class="heading-font" style="margin: 0 0 4px; font-size: 1.2rem;">اختر الباقة والإضافات</h2>
+            <p style="margin: 0 0 12px; color: var(--ink-muted); font-size: 0.9rem;">
+              السعر يتحدث فورًا في الأسفل عند التبديل بين الباقتين أو تفعيل الإضافات.
+            </p>
+
+            <div class="packages-grid" role="radiogroup" aria-label="اختيار الباقة">
+              <div
+                class="pkg-option ${state.selectedPackage === "no-post" ? "is-selected" : ""}"
+                data-pkg-choice="no-post"
+                role="radio"
+                tabindex="0"
+                aria-checked="${state.selectedPackage === "no-post"}"
+              >
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <span class="badge-no-post">بدون نشر</span>
+                  <strong class="num" style="font-size: 1.2rem;">${formatILS(c.priceNoPost)}</strong>
+                </div>
+                <div class="heading-font" style="font-weight: 700; font-size: 1rem;">فيديو UGC للنشر على حسابك</div>
+                <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+                  استلام الفيديو النهائي بجودة عالية لتنشره الشركة على قنواتها.
+                </p>
+              </div>
+
+              <div
+                class="pkg-option ${state.selectedPackage === "with-post" ? "is-selected" : ""}"
+                data-pkg-choice="with-post"
+                role="radio"
+                tabindex="0"
+                aria-checked="${state.selectedPackage === "with-post"}"
+              >
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <span class="badge-with-post">مع نشر</span>
+                  <strong class="num" style="font-size: 1.2rem;">${formatILS(c.priceWithPost)}</strong>
+                </div>
+                <div class="heading-font" style="font-weight: 700; font-size: 1rem;">فيديو + نشر على حساب المبدع</div>
+                <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+                  إنتاج الفيديو بالإضافة إلى نشره على حساب المبدع للوصول لجمهوره مباشرة.
+                </p>
+              </div>
+            </div>
+
+            <div class="addons-list">
+              <label class="addon-row">
+                <span style="display: flex; align-items: center; gap: 10px;">
+                  <input type="checkbox" id="chkPaidAds" ${state.addonPaidAds ? "checked" : ""} />
+                  <span>
+                    <strong>ترخيص للإعلانات المدفوعة (Whitelisting / Spark Ads)</strong>
+                    <span style="display: block; font-size: 0.82rem; color: var(--ink-muted);">
+                      صلاحية استخدام الفيديو في حملات إعلانية مدفوعة
+                    </span>
+                  </span>
+                </span>
+                <span class="lime-pill num">+25%</span>
+              </label>
+
+              <label class="addon-row">
+                <span style="display: flex; align-items: center; gap: 10px;">
+                  <input type="checkbox" id="chkRawFiles" ${state.addonRawFiles ? "checked" : ""} />
+                  <span>
+                    <strong>ملفات خام (Raw Footage)</strong>
+                    <span style="display: block; font-size: 0.82rem; color: var(--ink-muted);">
+                      الحصول على اللقطات الخام غير الممنتجة لفريق المونتاج لديكم
+                    </span>
+                  </span>
+                </span>
+                <span class="lime-pill num">+25%</span>
+              </label>
+            </div>
+          </div>
+        `;
+
+        const bindPkgChoices = () => {
+          container.querySelectorAll("[data-pkg-choice]").forEach((el) => {
+            const selectPkg = () => {
+              state.selectedPackage = el.getAttribute("data-pkg-choice");
+              saveDraft();
+              renderCreatorDetail();
+            };
+            el.addEventListener("click", selectPkg);
+            el.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                selectPkg();
+              }
+            });
+          });
+        };
+
+        bindPkgChoices();
+
+        document.getElementById("chkPaidAds").addEventListener("change", (e) => {
+          state.addonPaidAds = e.target.checked;
+          saveDraft();
+          updateStickyBar();
+        });
+
+        document.getElementById("chkRawFiles").addEventListener("change", (e) => {
+          state.addonRawFiles = e.target.checked;
+          saveDraft();
+          updateStickyBar();
+        });
+
+        updateStickyBar();
+      }
+
+      function updateStickyBar() {
+        const c = getCreatorById(state.activeCreatorId);
+        const total = calcConfiguredTotal(c, state.selectedPackage, state.addonPaidAds, state.addonRawFiles);
+        const pkgName = state.selectedPackage === "with-post" ? "مع نشر" : "بدون نشر";
+        const addonsCount = (state.addonPaidAds ? 1 : 0) + (state.addonRawFiles ? 1 : 0);
+        const addonText = addonsCount > 0 ? ` + ${addonsCount} إضافات` : "";
+
+        document.getElementById("stickySummaryText").textContent = `${c.name} · باقة ${pkgName}${addonText}`;
+        document.getElementById("stickyTotalPrice").textContent = formatILS(total);
+        document.getElementById("stickyBtnPrice").textContent = formatILS(total);
+      }
+
+      // 3) Render Order Flow (#/order)
+      function renderOrderPage() {
+        const c = getCreatorById(state.draftOrder.creatorId || state.activeCreatorId);
+        state.activeCreatorId = c.id;
+        state.selectedPackage = state.draftOrder.packageType || state.selectedPackage;
+        state.addonPaidAds = Boolean(state.draftOrder.addonPaidAds);
+        state.addonRawFiles = Boolean(state.draftOrder.addonRawFiles);
+
+        const step = state.orderStep;
+        [1, 2, 3].forEach((n) => {
+          const pill = document.getElementById("stepPill" + n);
+          pill.classList.toggle("is-active", n === step);
+          pill.classList.toggle("is-done", n < step);
+        });
+
+        const container = document.getElementById("orderStepContainer");
+        const total = calcConfiguredTotal(c, state.selectedPackage, state.addonPaidAds, state.addonRawFiles);
+
+        if (step === 1) {
+          container.innerHTML = `
+            <h2 class="heading-font" style="margin: 0 0 12px; font-size: 1.15rem;">الخطوة 1: مراجعة المبدع والباقة</h2>
+
+            <div class="field-group" style="margin-block-end: 14px; max-inline-size: 420px;">
+              <label for="orderCreatorSelect" class="field-label">المبدع المختار</label>
+              <select id="orderCreatorSelect" class="field-select">
+                ${state.creators
+                  .map(
+                    (cr) =>
+                      `<option value="${cr.id}" ${cr.id === c.id ? "selected" : ""}>${cr.name} — ${cr.category} (${formatILS(cr.priceNoPost)})</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+
+            <div class="packages-grid">
+              <div class="pkg-option ${state.selectedPackage === "no-post" ? "is-selected" : ""}" id="ordPkgNoPost">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="badge-no-post">بدون نشر</span>
+                  <strong class="num">${formatILS(c.priceNoPost)}</strong>
+                </div>
+                <div style="font-weight: 700;">تسليم الفيديو فقط</div>
+              </div>
+
+              <div class="pkg-option ${state.selectedPackage === "with-post" ? "is-selected" : ""}" id="ordPkgWithPost">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="badge-with-post">مع نشر</span>
+                  <strong class="num">${formatILS(c.priceWithPost)}</strong>
+                </div>
+                <div style="font-weight: 700;">فيديو + نشر على حساب المبدع</div>
+              </div>
+            </div>
+
+            <div class="addons-list">
+              <label class="addon-row">
+                <span style="display: flex; align-items: center; gap: 10px;">
+                  <input type="checkbox" id="ordChkAds" ${state.addonPaidAds ? "checked" : ""} />
+                  <span>ترخيص للإعلانات المدفوعة</span>
+                </span>
+                <span class="lime-pill num">+25%</span>
+              </label>
+              <label class="addon-row">
+                <span style="display: flex; align-items: center; gap: 10px;">
+                  <input type="checkbox" id="ordChkRaw" ${state.addonRawFiles ? "checked" : ""} />
+                  <span>ملفات خام (Raw Footage)</span>
+                </span>
+                <span class="lime-pill num">+25%</span>
+              </label>
+            </div>
+
+            <div style="margin-block-start: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div style="font-weight: 700; font-size: 1.05rem;">
+                الإجمالي الحالي: <span class="num" style="color: var(--purple);">${formatILS(total)}</span>
+              </div>
+              <button type="button" class="btn-primary" id="toStep2Btn">متابعة إلى تفاصيل المنتج ←</button>
+            </div>
+          `;
+
+          document.getElementById("orderCreatorSelect").addEventListener("change", (e) => {
+            state.activeCreatorId = e.target.value;
+            saveDraft();
+            renderOrderPage();
+          });
+
+          document.getElementById("ordPkgNoPost").addEventListener("click", () => {
+            state.selectedPackage = "no-post";
+            saveDraft();
+            renderOrderPage();
+          });
+
+          document.getElementById("ordPkgWithPost").addEventListener("click", () => {
+            state.selectedPackage = "with-post";
+            saveDraft();
+            renderOrderPage();
+          });
+
+          document.getElementById("ordChkAds").addEventListener("change", (e) => {
+            state.addonPaidAds = e.target.checked;
+            saveDraft();
+            renderOrderPage();
+          });
+
+          document.getElementById("ordChkRaw").addEventListener("change", (e) => {
+            state.addonRawFiles = e.target.checked;
+            saveDraft();
+            renderOrderPage();
+          });
+
+          document.getElementById("toStep2Btn").addEventListener("click", () => {
+            state.orderStep = 2;
+            renderOrderPage();
+          });
+          return;
+        }
+
+        if (step === 2) {
+          container.innerHTML = `
+            <h2 class="heading-font" style="margin: 0 0 12px; font-size: 1.15rem;">الخطوة 2: تفاصيل المنتج والرسالة الإعلانية</h2>
+            <form id="orderDetailsForm" novalidate>
+              <div class="form-grid two-col">
+                <div class="field-group">
+                  <label for="inpProductName" class="field-label">اسم المنتج أو الخدمة *</label>
+                  <input
+                    id="inpProductName"
+                    type="text"
+                    class="field-input"
+                    value="${escapeAttr(state.draftOrder.productName)}"
+                    placeholder="مثال: زيت الأرغان العضوي"
+                  />
+                  <span class="field-error" id="errProductName"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="inpProductUrl" class="field-label">رابط المنتج أو الموقع (اختياري / يبدأ بـ http أو https)</label>
+                  <input
+                    id="inpProductUrl"
+                    type="url"
+                    class="field-input"
+                    dir="ltr"
+                    value="${escapeAttr(state.draftOrder.productUrl)}"
+                    placeholder="https://example.com/product"
+                  />
+                  <span class="field-error" id="errProductUrl"></span>
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-block-start: 10px;">
+                <label for="inpVideoScript" class="field-label">ماذا يقول الفيديو؟ (النقاط الأساسية أو النص المطلوب) *</label>
+                <textarea
+                  id="inpVideoScript"
+                  rows="4"
+                  class="field-textarea"
+                  placeholder="اكتب الفكرة، النقاط المهمة ذكرها في الفيديو، أو الأسلوب المطلوب..."
+                >${escapeText(state.draftOrder.videoScript)}</textarea>
+                <span class="field-error" id="errVideoScript"></span>
+              </div>
+
+              <div style="margin-block-start: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn-secondary" id="backToStep1Btn">→ رجوع للباقة</button>
+                <button type="submit" class="btn-primary" id="toStep3Btn">متابعة إلى الدفع ←</button>
+              </div>
+            </form>
+          `;
+
+          const autoSaveFields = () => {
+            state.draftOrder.productName = document.getElementById("inpProductName").value;
+            state.draftOrder.productUrl = document.getElementById("inpProductUrl").value;
+            state.draftOrder.videoScript = document.getElementById("inpVideoScript").value;
+            saveDraft();
+          };
+
+          ["inpProductName", "inpProductUrl", "inpVideoScript"].forEach((id) => {
+            document.getElementById(id).addEventListener("input", autoSaveFields);
+          });
+
+          document.getElementById("backToStep1Btn").addEventListener("click", () => {
+            autoSaveFields();
+            state.orderStep = 1;
+            renderOrderPage();
+          });
+
+          document.getElementById("orderDetailsForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            autoSaveFields();
+
+            const nameVal = state.draftOrder.productName.trim();
+            const urlVal = state.draftOrder.productUrl.trim();
+            const scriptVal = state.draftOrder.videoScript.trim();
+
+            let valid = true;
+            document.getElementById("errProductName").textContent = "";
+            document.getElementById("errProductUrl").textContent = "";
+            document.getElementById("errVideoScript").textContent = "";
+
+            if (nameVal.length < 2) {
+              document.getElementById("errProductName").textContent = "يرجى إدخال اسم المنتج (حرفان على الأقل).";
+              valid = false;
+            }
+            if (urlVal && !/^https?:\/\/.+/i.test(urlVal)) {
+              document.getElementById("errProductUrl").textContent = "الرجاء إدخال رابط يبدأ بـ https:// أو http://";
+              valid = false;
+            }
+            if (scriptVal.length < 10) {
+              document.getElementById("errVideoScript").textContent = "يرجى كتابة ماذا يقول الفيديو (10 أحرف على الأقل).";
+              valid = false;
+            }
+
+            if (valid) {
+              state.orderStep = 3;
+              renderOrderPage();
+            }
+          });
+          return;
+        }
+
+        // Step 3: Summary & Mock Payment
+        if (state.draftOrder.paymentComplete) {
+          container.innerHTML = `
+            <div style="text-align: center; padding: 20px 10px;">
+              <div class="demo-banner" style="margin-block-end: 14px;">
+                نموذج تجريبي، لا دفع حقيقي
+              </div>
+              <h2 class="heading-font" style="margin: 0 0 8px; font-size: 1.5rem; color: var(--purple);">
+                تم استلام طلبك التجريبي بنجاح!
+              </h2>
+              <p style="margin: 0 auto 18px; max-inline-size: 520px; color: var(--ink-muted);">
+                أُضيف الطلب إلى لوحة المبدع لمتابعة حالته. هذا النموذج مخصص للتجربة فقط ولا يتم فيه خصم أي أموال حقيقية.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                <button type="button" class="btn-primary" id="goDashAfterOrder">عرض الطلب في لوحة المبدع</button>
+                <button type="button" class="btn-secondary" id="newOrderBtn">إنشاء طلب جديد</button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById("goDashAfterOrder").addEventListener("click", () => {
+            navigate("#/creator-dashboard");
+          });
+
+          document.getElementById("newOrderBtn").addEventListener("click", () => {
+            state.draftOrder.paymentComplete = false;
+            state.draftOrder.productName = "";
+            state.draftOrder.productUrl = "";
+            state.draftOrder.videoScript = "";
+            state.orderStep = 1;
+            saveDraft();
+            renderOrderPage();
+          });
+          return;
+        }
+
+        const pkgLabel = state.selectedPackage === "with-post" ? "مع نشر" : "بدون نشر";
+        const extrasList = [];
+        if (state.addonPaidAds) extrasList.push("ترخيص إعلانات مدفوعة (+25%)");
+        if (state.addonRawFiles) extrasList.push("ملفات خام (+25%)");
+
+        container.innerHTML = `
+          <h2 class="heading-font" style="margin: 0 0 12px; font-size: 1.15rem;">الخطوة 3: الملخص والدفع</h2>
+
+          <div class="net-box" style="background-color: var(--bg);">
+            <div style="display: flex; justify-content: space-between; margin-block-end: 6px;">
+              <span>المبدع:</span>
+              <strong>${c.name}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-block-end: 6px;">
+              <span>الباقة:</span>
+              <strong>${pkgLabel}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-block-end: 6px;">
+              <span>الإضافات:</span>
+              <strong>${extrasList.length ? extrasList.join("، ") : "بدون إضافات"}</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-block-end: 6px;">
+              <span>المنتج:</span>
+              <strong>${escapeText(state.draftOrder.productName) || "—"}</strong>
+            </div>
+            <hr style="border: 0; border-block-start: 1px solid var(--border); margin-block: 10px;" />
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem;">
+              <strong>الإجمالي المستحق (السعر نفسه بلا رسوم على الشركة):</strong>
+              <strong class="num" style="color: var(--purple); font-size: 1.3rem;">${formatILS(total)}</strong>
+            </div>
+          </div>
+
+          <div style="background-color: var(--mint-bg); border: 1px solid #A9EDE2; color: #097A6A; border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; font-weight: 600; margin-block-end: 16px;">
+            🛡️ حماية الدفع في تمام ريل: المبلغ محفوظ بأمان ولا يُحوَّل للمبدع إلا بعد تسليم الفيديو وفق المتفق عليه.
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;">
+            <button type="button" class="btn-secondary" id="backToStep2Btn">→ رجوع للتفاصيل</button>
+            <button type="button" class="btn-primary" id="mockPayBtn" style="padding-inline: 24px;">
+              دفع تجريبي · <span class="num">${formatILS(total)}</span>
+            </button>
+          </div>
+        `;
+
+        document.getElementById("backToStep2Btn").addEventListener("click", () => {
+          state.orderStep = 2;
+          renderOrderPage();
+        });
+
+        document.getElementById("mockPayBtn").addEventListener("click", () => {
+          const newOrderId = "TR-" + Math.floor(1100 + Math.random() * 8900);
+          state.orders.unshift({
+            id: newOrderId,
+            creatorName: c.name,
+            productName: (state.draftOrder.productName || "منتج إعلاني").trim(),
+            packageType: state.selectedPackage,
+            packageLabel: pkgLabel,
+            price: total,
+            status: "pending",
+            statusLabel: "قيد الانتظار"
+          });
+          saveOrders();
+          state.draftOrder.paymentComplete = true;
+          saveDraft();
+          renderOrderPage();
+        });
+      }
+
+      // 4) Render Creator Dashboard (#/creator-dashboard)
+      function renderDashboard() {
+        const summaryEl = document.getElementById("earningsSummary");
+        const listEl = document.getElementById("dashboardOrdersList");
+
+        // Net after 15% platform commission (creator gets 85%)
+        const totalGross = state.orders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+        const totalNet = Math.round(totalGross * 0.85);
+
+        const pendingNet = Math.round(
+          state.orders
+            .filter((o) => o.status === "pending" || o.status === "accepted")
+            .reduce((sum, o) => sum + Number(o.price || 0), 0) * 0.85
+        );
+
+        const readyNet = Math.round(
+          state.orders
+            .filter((o) => o.status === "completed")
+            .reduce((sum, o) => sum + Number(o.price || 0), 0) * 0.85
+        );
+
+        summaryEl.innerHTML = `
+          <div class="earning-card highlight">
+            <div style="font-size: 0.85rem; color: var(--ink-muted); font-weight: 600;">إجمالي الأرباح الصافية (بعد 15%)</div>
+            <div class="num" style="font-size: 1.65rem; font-weight: 700; color: var(--purple); margin-block: 4px;">${formatILS(totalNet)}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted);">إجمالي قيمة الطلبات: <span class="num">${formatILS(totalGross)}</span></div>
+          </div>
+
+          <div class="earning-card">
+            <div style="font-size: 0.85rem; color: var(--ink-muted); font-weight: 600;">قيد الانتظار والتنفيذ</div>
+            <div class="num" style="font-size: 1.65rem; font-weight: 700; color: var(--warn); margin-block: 4px;">${formatILS(pendingNet)}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted);">يُحتسب بعد تسليم الفيديو</div>
+          </div>
+
+          <div class="earning-card">
+            <div style="font-size: 0.85rem; color: var(--ink-muted); font-weight: 600;">جاهز للسحب</div>
+            <div class="num" style="font-size: 1.65rem; font-weight: 700; color: #097A6A; margin-block: 4px;">${formatILS(readyNet)}</div>
+            <div style="font-size: 0.78rem; color: var(--ink-muted);">طلبات مكتملة</div>
+          </div>
+        `;
+
+        listEl.innerHTML = state.orders
+          .map((ord) => {
+            const netPrice = Math.round(Number(ord.price || 0) * 0.85);
+            let badgeClass = "status-pending";
+            if (ord.status === "accepted") badgeClass = "status-accepted";
+            if (ord.status === "completed") badgeClass = "status-completed";
+
+            const pkgBadge =
+              ord.packageType === "with-post"
+                ? `<span class="badge-with-post">مع نشر</span>`
+                : `<span class="badge-no-post">بدون نشر</span>`;
+
+            const acceptBtn =
+              ord.status === "pending"
+                ? `<button type="button" class="btn-primary" data-accept-order="${ord.id}">قبول الطلب</button>`
+                : ord.status === "accepted"
+                ? `<button type="button" class="btn-secondary" data-complete-order="${ord.id}">تحديد كمكتمل</button>`
+                : "";
+
+            return `
+              <div class="order-item-card">
+                <div class="order-top-row">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <strong class="num">#${ord.id}</strong>
+                    <span>·</span>
+                    <strong>${escapeText(ord.productName)}</strong>
+                    ${pkgBadge}
+                  </div>
+                  <span class="status-badge ${badgeClass}">${ord.statusLabel}</span>
+                </div>
+
+                <div style="font-size: 0.86rem; color: var(--ink-muted);">
+                  المبدع: <strong>${escapeText(ord.creatorName)}</strong>
+                </div>
+
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-block-start: 6px; border-block-start: 1px solid var(--border);">
+                  <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem;">
+                    <span>السعر: <strong class="num">${formatILS(ord.price)}</strong></span>
+                    <span>الصافي بعد 15%: <strong class="num" style="color: #097A6A;">${formatILS(netPrice)}</strong></span>
+                  </div>
+                  <div>${acceptBtn}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-accept-order]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-accept-order");
+            const item = state.orders.find((o) => o.id === id);
+            if (item) {
+              item.status = "accepted";
+              item.statusLabel = "تم القبول";
+              saveOrders();
+              renderDashboard();
+            }
+          });
+        });
+
+        listEl.querySelectorAll("[data-complete-order]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-complete-order");
+            const item = state.orders.find((o) => o.id === id);
+            if (item) {
+              item.status = "completed";
+              item.statusLabel = "مكتمل";
+              saveOrders();
+              renderDashboard();
+            }
+          });
+        });
+      }
+
+      // 5) Join as Creator (#/join)
+      function updateJoinNetCalc() {
+        const pNo = Number(document.getElementById("joinPriceNoPost").value) || 0;
+        const pWith = Number(document.getElementById("joinPriceWithPost").value) || 0;
+        document.getElementById("calcNetNoPost").textContent = formatILS(pNo * 0.85);
+        document.getElementById("calcNetWithPost").textContent = formatILS(pWith * 0.85);
+      }
+
+      function initJoinForm() {
+        ["joinPriceNoPost", "joinPriceWithPost"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", updateJoinNetCalc);
+        });
+
+        document.getElementById("joinCreatorForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const name = document.getElementById("joinName").value.trim();
+          const category = document.getElementById("joinCategory").value.trim();
+          const instagram = document.getElementById("joinInstagram").value.trim();
+          const tiktok = document.getElementById("joinTiktok").value.trim();
+          const priceNoPost = Number(document.getElementById("joinPriceNoPost").value);
+          const priceWithPost = Number(document.getElementById("joinPriceWithPost").value);
+
+          // Reset errors
+          [
+            "errJoinName",
+            "errJoinCategory",
+            "errJoinInstagram",
+            "errJoinTiktok",
+            "errJoinPriceNoPost",
+            "errJoinPriceWithPost"
+          ].forEach((id) => {
+            document.getElementById(id).textContent = "";
+          });
+
+          let ok = true;
+          if (name.length < 2) {
+            document.getElementById("errJoinName").textContent = "يرجى إدخال الاسم.";
+            ok = false;
+          }
+          if (!category) {
+            document.getElementById("errJoinCategory").textContent = "يرجى اختيار الفئة.";
+            ok = false;
+          }
+          if (!instagram) {
+            document.getElementById("errJoinInstagram").textContent = "يرجى إدخال حساب إنستغرام.";
+            ok = false;
+          }
+          if (!tiktok) {
+            document.getElementById("errJoinTiktok").textContent = "يرجى إدخال حساب تيك توك.";
+            ok = false;
+          }
+          if (!priceNoPost || priceNoPost < 50) {
+            document.getElementById("errJoinPriceNoPost").textContent = "أدخل سعرًا صحيحًا (₪50 فأكثر).";
+            ok = false;
+          }
+          if (!priceWithPost || priceWithPost < 50) {
+            document.getElementById("errJoinPriceWithPost").textContent = "أدخل سعرًا صحيحًا (₪50 فأكثر).";
+            ok = false;
+          }
+
+          if (!ok) return;
+
+          const newId = "creator-" + Date.now();
+          const newCreator = {
+            id: newId,
+            name,
+            verified: false,
+            category,
+            title: `فيديو UGC إعلاني مع ${name} (${category})`,
+            deliveryDays: 3,
+            followers: "12.5K",
+            igFollowers: instagram,
+            ttFollowers: tiktok,
+            rating: "جديد ★",
+            priceNoPost,
+            priceWithPost,
+            gradFrom: "#5938D6",
+            gradTo: "#12B8A0",
+            bio: `مبدع UGC منضم حديثًا إلى منصة تمام ريل — إنستغرام: ${instagram} | تيك توك: ${tiktok}.`,
+            samples: ["نموذج افتتاحي", "عرض المنتج", "خاتمة ودعوة لاتخاذ إجراء"]
+          };
+
+          state.creators.unshift(newCreator);
+          saveCreators();
+
+          const successBox = document.getElementById("joinSuccessBox");
+          successBox.style.display = "block";
+          successBox.innerHTML = `
+            <span class="lime-pill" style="margin-block-end: 8px;">✓ تم الحفظ بنجاح</span>
+            <h2 class="heading-font" style="margin: 0 0 6px; font-size: 1.2rem;">أهلًا بك يا ${escapeText(name)} في تمام ريل!</h2>
+            <p style="margin: 0 0 12px; color: var(--ink-muted);">
+              تم حفظ ملفك في المتصفح وإضافته إلى القائمة الرئيسية. صافي أرباحك:
+              <strong class="num">${formatILS(priceNoPost * 0.85)}</strong> لباقة «بدون نشر» و
+              <strong class="num">${formatILS(priceWithPost * 0.85)}</strong> لباقة «مع نشر».
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" id="viewMyProfileBtn">عرض ملفي الشخصي</button>
+              <button type="button" class="btn-secondary" id="goHomeAfterJoinBtn">العودة للرئيسية</button>
+            </div>
+          `;
+
+          document.getElementById("viewMyProfileBtn").addEventListener("click", () => {
+            navigate("#/creator/" + encodeURIComponent(newId));
+          });
+          document.getElementById("goHomeAfterJoinBtn").addEventListener("click", () => {
+            navigate("#/");
+          });
+        });
+      }
+
+      function escapeText(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function escapeAttr(str) {
+        return escapeText(str).replace(/"/g, "&quot;");
+      }
+
+      // Global Event Listeners
+      function initEvents() {
+        window.addEventListener("hashchange", handleRoute);
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            navigate(btn.getAttribute("data-nav"));
+          });
+        });
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+          state.search = e.target.value;
+          renderCardsGrid();
+        });
+
+        document.querySelectorAll("[data-pkg-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.pkgFilter = btn.getAttribute("data-pkg-filter");
+            document.querySelectorAll("[data-pkg-filter]").forEach((b) => {
+              b.classList.toggle("is-active", b === btn);
+            });
+            renderCardsGrid();
+          });
+        });
+
+        document.getElementById("sortSelect").addEventListener("change", (e) => {
+          state.sortBy = e.target.value;
+          renderCardsGrid();
+        });
+
+        document.getElementById("backToHomeBtn").addEventListener("click", () => {
+          navigate("#/");
+        });
+
+        document.getElementById("stickyOrderBtn").addEventListener("click", () => {
+          state.draftOrder.paymentComplete = false;
+          state.orderStep = 1;
+          saveDraft();
+          navigate("#/order");
+        });
+
+        document.getElementById("resetDemoOrdersBtn").addEventListener("click", () => {
+          state.orders = [...DEFAULT_ORDERS];
+          saveOrders();
+          renderDashboard();
+        });
+
+        const modal = document.getElementById("previewModal");
+        document.getElementById("closePreviewBtn").addEventListener("click", () => {
+          modal.classList.remove("is-open");
+        });
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("is-open");
+        });
+
+        initJoinForm();
+      }
+
+      // Boot
+      loadDraft();
+      initEvents();
+      handleRoute();
+    })();
+  </script>
+</body>
+</html>
